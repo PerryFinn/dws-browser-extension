@@ -28,15 +28,15 @@ export const TextGenerateEffect = ({
         delay: stagger(0.2)
       }
     );
-  }, [scope.current]);
+  }, [animate, duration, filter]);
 
   const renderWords = () => {
     return (
       <motion.div ref={scope}>
-        {wordsArray.map((word, idx) => {
+        {wordsArray.map((word) => {
           return (
             <motion.span
-              key={word + idx}
+              key={word}
               className="dark:text-white text-black opacity-0"
               style={{
                 filter: filter ? "blur(10px)" : "none"

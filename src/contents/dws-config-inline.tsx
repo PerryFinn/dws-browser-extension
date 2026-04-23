@@ -1,22 +1,26 @@
 import cssText from "data-text:@/style.css";
-import { Expandable, ExpandableCard, ExpandableContent, ExpandableTrigger } from "@/components/complex-ui/expandable";
-import { Button } from "@/components/ui/button";
-import { cn, copyToClipboard } from "@/utils";
-import { Check, Copy, Info } from "lucide-react";
+import { sendToBackground } from "@plasmohq/messaging";
+import { useStorage } from "@plasmohq/storage/hook";
+import { Info } from "lucide-react";
 import type { PlasmoCSConfig, PlasmoGetInlineAnchor } from "plasmo";
-import type React from "react";
-import { type MouseEventHandler, useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+
+import type { ActiveTabIdReqBody, ActiveTabIdResBody } from "@/background/messages/getActiveTab";
+import type { GetWindowConfigReqBody, GetWindowConfigResBody } from "@/background/messages/getWindowConfig";
+import { Expandable, ExpandableCard, ExpandableContent, ExpandableTrigger } from "@/components/complex-ui/expandable";
+import CopyButton from "@/components/copy-btn";
+import { localStorageInitialValue, storage } from "@/storages";
+import { cn } from "@/utils";
+
+const {
+  config: {
+    defaultValue: { isOpenWindowConfig: defaultOpenWindowConfig }
+  }
+} = localStorageInitialValue;
 
 export const config: PlasmoCSConfig = {
-  matches: [
-    "https://dws.test.seewo.com/*",
-    "https://dws.seewo.com/*",
-    "http://dws-local.test.seewo.com/*",
-    "https://dws-ops.test.seewo.com/*",
-    "https://dws-dev.test.seewo.com/*"
-  ],
-  run_at: "document_end",
-  world: "MAIN"
+  matches: ["http://test.demo.com/*"],
+  run_at: "document_end"
 };
 
 export const getInlineAnchor: PlasmoGetInlineAnchor = async () => ({
@@ -31,39 +35,48 @@ export const getStyle = () => {
   return style;
 };
 
-const CopyButton: React.FC<{ text?: string }> = ({ text }) => {
-  const [copied, setCopiedState] = useState(false);
-  const handleCopy: MouseEventHandler<HTMLButtonElement> = useCallback(
-    async (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (copied || typeof text !== "string") return;
-      await copyToClipboard(text);
-      setCopiedState(true);
-      setTimeout(() => {
-        setCopiedState(false);
-      }, 1000);
-    },
-    [text, copied]
-  );
-
-  return (
-    <Button
-      size="icon"
-      className="text-xs/5 text-gray-500 hover:text-gray-700 size-fit bg-transparent hover:bg-transparent"
-      onClick={handleCopy}
-    >
-      {copied ? <Check size={12} /> : <Copy size={12} />}
-    </Button>
-  );
-};
-
 function DwsConfigInline() {
-  const [commitInfo, setCommitInfo] = useState<typeof window.config.commitInfo | null>(null);
+  const [isOpenWindowConfig] = useStorage<boolean>(
+    { key: "isOpenWindowConfig", instance: storage },
+    defaultOpenWindowConfig
+  );
+  const [commitInfo, setCommitInfo] = useState<Partial<CommitInfo> | undefined>();
+
+  useEffect(() => {
+    sendToBackground<ActiveTabIdReqBody, ActiveTabIdResBody>({
+      name: "getActiveTab"
+    }).then(({ id }) => {
+      if (!id) {
+        throw new Error("getActiveTab 获取当前 tab 失败");
+      }
+      sendToBackground<GetWindowConfigReqBody, GetWindowConfigResBody>({
+        name: "getWindowConfig",
+        body: { tabId: id }
+      })
+        .then(({ config }) => {
+          setCommitInfo(config?.commitInfo);
+        })
+        .catch((error) => {
+          console.error("DwsConfigInline 发生了错误: ", error);
+        });
+    });
+  }, []);
 
   const handleExpandStart = useCallback(async () => {
-    setCommitInfo(window.config?.commitInfo);
+    // const { id } = await sendToBackground<ActiveTabIdReqBody, ActiveTabIdResBody>({
+    //   name: "getActiveTab"
+    // });
+    // if (!id) {
+    //   throw new Error("getActiveTab 获取当前 tab 失败");
+    // }
+    // const { config } = await sendToBackground<GetWindowConfigReqBody, GetWindowConfigResBody>({
+    //   name: "getWindowConfig",
+    //   body: { tabId: id }
+    // });
+    // setCommitInfo(config?.commitInfo);
   }, []);
+
+  if (!isOpenWindowConfig || !commitInfo) return null;
 
   return (
     <Expandable
@@ -71,7 +84,6 @@ function DwsConfigInline() {
       expandBehavior="replace"
       initialDelay={0.2}
       onExpandStart={handleExpandStart}
-      onExpandEnd={() => console.log("flow Meeting card expanded!")}
       className="fixed top-1 right-1 z-[9999]"
     >
       {({ isExpanded }) => (
@@ -79,7 +91,7 @@ function DwsConfigInline() {
           <ExpandableCard
             className={cn("w-full bg-white bg-opacity-90 rounded-sm", { "overflow-y-auto": isExpanded })}
             collapsedSize={{ width: 24, height: 24 }}
-            expandedSize={{ width: 300, height: 290 }}
+            expandedSize={{ width: 300, height: 320 }}
             expandDelay={200}
             collapseDelay={500}
           >

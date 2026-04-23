@@ -6,13 +6,13 @@
     "./**/*.ts",
     "./**/*.tsx",
     "node_modules/@types",
-    "assets/**/*", // 添加 assets 目录
+    "assets/**/*",
     "./src/global.d.ts"
   ],
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],
-      "assets/*": ["./assets/*"] // 添加 assets 路径别名
+      "assets/*": ["./assets/*"]
     },
     "strictNullChecks": true,
     "baseUrl": "."

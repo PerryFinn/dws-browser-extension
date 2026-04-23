@@ -21,6 +21,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+.cursorrules
 
 # local env files
 .env*
@@ -31,9 +32,11 @@ dist/
 
 # plasmo - https://www.plasmo.com
 .plasmo
+/.superpowers/
+.worktrees/
 
 # bpp - http://bpp.browser.market/
 keys.json
 
 # typescript
-.tsbuildinfo
+*.tsbuildinfo

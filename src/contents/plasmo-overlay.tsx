@@ -1,12 +1,8 @@
 import cssText from "data-text:@/style.css";
 import type { PlasmoCSConfig } from "plasmo";
 
-import { useStorage } from "@plasmohq/storage/hook";
-
-import { storage } from "@/storages";
-
 export const config: PlasmoCSConfig = {
-  // matches: ["http://*/*"],
+  matches: ["http://test.demo.com/*"],
   run_at: "document_end"
 };
 
@@ -20,9 +16,6 @@ export const getStyle = () => {
 //   document.querySelector("#super-sidebar-context-header");
 
 const PlasmoOverlay = () => {
-  const [enabled] = useStorage({ key: "enabled", instance: storage }, false);
-
-  if (!enabled) return null;
   return null;
   // return (
   //   <div className="z-50 flex fixed top-32 right-8">

@@ -1,29 +1,31 @@
+type CommitInfo = {
+  name: string;
+  version: string;
+  gis3dVersion: string;
+  playerVersion: string;
+  hash: string;
+  shortHash: string;
+  subject: string;
+  date: string;
+  timestamp: string;
+  gis3dVersionOrigin: string;
+};
+
+type WindowConfig = {
+  commitInfo: Partial<CommitInfo>;
+  isEdge: boolean;
+  isLocalCstore: boolean;
+  baseURL: string;
+  dwsToken: string;
+};
+
 interface Window {
-  config?: Partial<{
-    commitInfo: Partial<{
-      name: string;
-      version: string;
-      gis3dVersion: string;
-      playerVersion: string;
-      hash: string;
-      shortHash: string;
-      subject: string;
-      date: string;
-      timestamp: string;
-      gis3dVersionOrigin: string;
-    }>;
-    isEdge: boolean;
-    isLocalCstore: boolean;
-    baseURL: string;
-    dwsToken: string;
-  }>;
+  config?: WindowConfig;
 }
 
 type Config = {
   /** 是否开启项目基本信息弹窗 */
   isOpenWindowConfig: boolean;
-  /** 是否开启 Gitlab 快捷访问列表 */
-  isOpenGitlabProjects: boolean;
 };
 
 declare module "*.png" {
