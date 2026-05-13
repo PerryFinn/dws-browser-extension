@@ -1,0 +1,36 @@
+src/options/components/sidebar.tsx
+  b4921c2fab1854c2 2,71-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.14",
+  "base_commit_sha": "84680dae106b5906bcdc1f4e52b86183e1f92630",
+  "prompts": {
+    "6a270ddb279da416": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e5f94eb5-1a7e-46cc-8d33-5e934d415e47",
+        "model": "claude-opus-4.6"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 71,
+      "overriden_lines": 0
+    },
+    "b4921c2fab1854c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8fc77d16-64af-4e81-a4ef-d3f937ebb2d0",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 9,
+      "total_deletions": 1,
+      "accepted_lines": 262,
+      "overriden_lines": 0
+    }
+  }
+}
