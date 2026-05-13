@@ -1,0 +1,62 @@
+docs/superpowers/specs/2026-05-13-smart-bookmark-search-design.md
+  b4921c2fab1854c2 1-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.14",
+  "base_commit_sha": "a5f3024fd83c50ab397d22ddd23cc5440abb236c",
+  "prompts": {
+    "5c9740245c3901d6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8c94c032-06e5-4333-93a5-97097c6086c5",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 1,
+      "overriden_lines": 0
+    },
+    "6a270ddb279da416": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e5f94eb5-1a7e-46cc-8d33-5e934d415e47",
+        "model": "claude-opus-4.6"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 71,
+      "overriden_lines": 0
+    },
+    "b4921c2fab1854c2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8fc77d16-64af-4e81-a4ef-d3f937ebb2d0",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 104,
+      "total_deletions": 0,
+      "accepted_lines": 104,
+      "overriden_lines": 0
+    },
+    "f4279bcb1673dc5f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "60691ce7-1848-45bc-92de-4d47101ed442",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 0,
+      "overriden_lines": 0
+    }
+  }
+}
