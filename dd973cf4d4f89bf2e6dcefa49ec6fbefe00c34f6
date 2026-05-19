@@ -1,0 +1,23 @@
+src/contents/gitlab-overlay.tsx
+  1d7c2c7523ea8b0e 71-78,137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.16",
+  "base_commit_sha": "dd973cf4d4f89bf2e6dcefa49ec6fbefe00c34f6",
+  "prompts": {
+    "1d7c2c7523ea8b0e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "55cb87ef-ea28-428b-af7a-46eb114389ef",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 10,
+      "total_deletions": 3,
+      "accepted_lines": 9,
+      "overriden_lines": 0
+    }
+  }
+}
