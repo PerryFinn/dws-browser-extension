@@ -1,0 +1,27 @@
+.changeset/smart-bookmark-search.md
+  f57c3d5d3b7b71cc 1-5
+.changeset/brand-rename-breeze.md
+  f57c3d5d3b7b71cc 1-5
+.changeset/gitlab-panel-autofocus.md
+  f57c3d5d3b7b71cc 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.16",
+  "base_commit_sha": "1b0b2cb37c072b0f83fe269b7a4ad2d3141bb529",
+  "prompts": {
+    "f57c3d5d3b7b71cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "501db3e0-4b16-4e48-b229-ca6884e07527",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 23,
+      "total_deletions": 1,
+      "accepted_lines": 23,
+      "overriden_lines": 0
+    }
+  }
+}
