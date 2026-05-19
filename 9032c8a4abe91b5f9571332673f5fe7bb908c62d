@@ -1,0 +1,44 @@
+src/contents/gitlab-overlay.tsx
+  058c16ae9f9e7d3b 18,131-132
+.claude/settings.local.json
+  1d7c2c7523ea8b0e 11-12
+tests/utils/gitlab.test.ts
+  058c16ae9f9e7d3b 7,9,13-15,84-143
+.changeset/gitlab-panel-frecency-sort.md
+  058c16ae9f9e7d3b 1-5
+src/utils/gitlab.ts
+  058c16ae9f9e7d3b 26-29,32-38,40-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.16",
+  "base_commit_sha": "9032c8a4abe91b5f9571332673f5fe7bb908c62d",
+  "prompts": {
+    "058c16ae9f9e7d3b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e3e1e-e085-7102-9d30-b4a93a9fefc7",
+        "model": "gpt-5.5"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 95,
+      "total_deletions": 16,
+      "accepted_lines": 88,
+      "overriden_lines": 0
+    },
+    "1d7c2c7523ea8b0e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "55cb87ef-ea28-428b-af7a-46eb114389ef",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 2,
+      "total_deletions": 1,
+      "accepted_lines": 2,
+      "overriden_lines": 0
+    }
+  }
+}
