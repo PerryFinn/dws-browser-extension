@@ -1,0 +1,30 @@
+src/background/version-check.ts
+  033774f2a73451e1 1-15,18-25,27-58
+docs/version-check-api-design.md
+  033774f2a73451e1 86-87,218-221,284-285
+src/background/messages/checkVersion.ts
+  033774f2a73451e1 2,67,89,97
+tests/background/messages/check-version.test.ts
+  033774f2a73451e1 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.0",
+  "base_commit_sha": "8a3efd7e803f05d335a6f2c2aaaaad2a5bd83fdb",
+  "prompts": {
+    "033774f2a73451e1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e909d-dc25-7250-9a79-0a846d067e7f",
+        "model": "gpt-5.5"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 105,
+      "total_deletions": 28,
+      "accepted_lines": 104,
+      "overriden_lines": 1,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/bbd8457099d9df47fcab855788b75201842e7a612f001ea68fb1910e04e3d3c1"
+    }
+  }
+}
