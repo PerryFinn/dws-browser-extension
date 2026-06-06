@@ -1,17 +1,21 @@
-import type { PlasmoMessaging } from "@plasmohq/messaging";
+import type { ExtensionMessaging } from "@/lib/extension-messaging";
 
 type respType = "json" | "text" | "blob" | "arrayBuffer";
 
 export type fetchReqBody = { url: string | URL | Request; respType: respType } & RequestInit;
 export type fetchResBody = { isSuccess: boolean; data: unknown; error?: string };
 
-const handler: PlasmoMessaging.MessageHandler<fetchReqBody, fetchResBody> = async (req, res) => {
+const handler: ExtensionMessaging.MessageHandler<fetchReqBody, fetchResBody> = async (req, res) => {
   const { url, respType = "json", ...resetConfig } = req.body ?? {};
   try {
     if (!url) {
       throw new Error("url is required");
     }
     const response = await fetch(url, resetConfig);
+    // fetch 不会把 HTTP 错误状态码（4xx/5xx）当作异常，需要主动校验 response.ok
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} ${response.statusText}`);
+    }
     let data: unknown = null;
     switch (respType) {
       case "json":
