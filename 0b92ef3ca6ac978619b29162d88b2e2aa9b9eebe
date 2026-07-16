@@ -1,0 +1,24 @@
+package.json
+  fcde80bd008e2ded 86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "0b92ef3ca6ac978619b29162d88b2e2aa9b9eebe",
+  "prompts": {
+    "fcde80bd008e2ded": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f68e4-93e8-7361-95b1-cab8c6209e0c",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 1,
+      "total_deletions": 1,
+      "accepted_lines": 1,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/91d76a2c81df51c75b21986059b717dc1b6450afc4501e85eea240e2494a1b3b"
+    }
+  }
+}
