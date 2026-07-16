@@ -1,0 +1,24 @@
+src/wxt/content-shadow-ui.tsx
+  54d58d13a488dec6 3,87,89-97,110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "84f5013288a4f24740203dae6096c269e4d230a7",
+  "prompts": {
+    "54d58d13a488dec6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f6908-96f2-7f51-8584-b3b72468b2d9",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 12,
+      "total_deletions": 1,
+      "accepted_lines": 12,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/d7879e47a87863b24142c7c4ee05bfa617e73b66c5a9c106da5227068b993d2b"
+    }
+  }
+}
