@@ -1,0 +1,37 @@
+docs/superpowers/plans/2026-07-16-tailwind-v4-dependency-upgrade.md
+  54d58d13a488dec6 1-524
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "0a3ce5ea0b357bb7101e9133a0955ff1fb9baba1",
+  "prompts": {
+    "54d58d13a488dec6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f6908-96f2-7f51-8584-b3b72468b2d9",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 524,
+      "total_deletions": 0,
+      "accepted_lines": 524,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/8cd83332db3d6dc04008bc76547909eed79c2621663a8b5d65c318348d5414cb"
+    },
+    "6f6636d6662dd103": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f6909-ebd2-7e22-8eec-ec8dd977be8d",
+        "model": "unknown"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 32,
+      "overriden_lines": 0
+    }
+  }
+}
