@@ -1,0 +1,43 @@
+tests/background/generic-api-doc/provider.test.ts
+  54d58d13a488dec6 34-46,61,64,88,127-133,143-145,151-156,162,166-174,181,198-199
+src/background/generic-api-doc/provider.ts
+  54d58d13a488dec6 2,19,21,23,28,164,166-169,173,188,190-193,199
+package.json
+  6f6636d6662dd103 19-21,23-33,38-39,41,53,57,59,68-69,73-77,80-81,84,86-87
+biome.jsonc
+  54d58d13a488dec6 37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "e5d096d6375f2d21caf94f744f8740d9f724676e",
+  "prompts": {
+    "54d58d13a488dec6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f6908-96f2-7f51-8584-b3b72468b2d9",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 63,
+      "total_deletions": 48,
+      "accepted_lines": 63,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/c7c5fd59c674efbd714a5fcf097b3744ad422ad9ec21532f30b44dcbddd9e0f9"
+    },
+    "6f6636d6662dd103": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f6909-ebd2-7e22-8eec-ec8dd977be8d",
+        "model": "unknown"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 32,
+      "overriden_lines": 0
+    }
+  }
+}
