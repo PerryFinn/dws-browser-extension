@@ -1,0 +1,46 @@
+.changeset/calm-breezes-extract.md
+  d74fc4f3858ab8d3 1-5
+tests/popup/generic/quick-extract.test.ts
+  d74fc4f3858ab8d3 1-82
+src/contents/generic-api-doc-picker.tsx
+  d74fc4f3858ab8d3 275-279,293,295-297,336-338,341
+src/popup/generic/quick-extract.ts
+  d74fc4f3858ab8d3 1-45
+src/popup/generic/panel.tsx
+  d74fc4f3858ab8d3 9-10,34,116,245,253-254,262,265-266,271,277-352,390-403,480-512
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.19",
+  "base_commit_sha": "29995f995b32341260e0d5ab7b58fb5cf980f2a8",
+  "prompts": {
+    "3d92af1577c15f6c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ff51d-5b74-77b2-9179-9b3a5d51893e",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 1116,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/d9d99d7e1d7c0d6ec2a8c3d231a14fdf1eea060279d40f2f4bcb16c7420ddffd"
+    },
+    "d74fc4f3858ab8d3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ff4c6-7b9e-7e80-8e29-a621e47620ad",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 301,
+      "total_deletions": 48,
+      "accepted_lines": 280,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/ff357e89c047d997fb79a6f1813e12b8785a10360848b8a9596535a085d340be"
+    }
+  }
+}
