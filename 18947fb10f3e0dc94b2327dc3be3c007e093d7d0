@@ -1,0 +1,39 @@
+package.json
+  f9195ee80d8c9920 20-21,32-33,55,58-59,85,110,113
+pnpm-workspace.yaml
+  f9195ee80d8c9920 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.19",
+  "base_commit_sha": "18947fb10f3e0dc94b2327dc3be3c007e093d7d0",
+  "prompts": {
+    "ee7fb9433b3778ce": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ff93e-f0e9-71c3-9ff6-d305993de2e3",
+        "model": "unknown"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 2,
+      "total_deletions": 0,
+      "accepted_lines": 0,
+      "overriden_lines": 0
+    },
+    "f9195ee80d8c9920": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ff566-0efa-7e10-959a-86153c532457",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 58,
+      "total_deletions": 59,
+      "accepted_lines": 13,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/87dbd02c71751eadd18fd4202ea88b619ee44a1f1e14c78c50fffdacb1463751"
+    }
+  }
+}
