@@ -1,0 +1,77 @@
+tests/utils/gitlab.test.ts
+  266fc4f1beacaa21 1,12,17,28,37,49,53,56,66-68,75,96,99-100,116-120
+tests/generic-api-doc/session-view.test.ts
+  266fc4f1beacaa21 1,16-17,41-43,66-68,98,120-122,144-146,169-170
+tests/structure/messages-layout.test.ts
+  266fc4f1beacaa21 4,12
+tests/storages/swqa-prompt-template.test.ts
+  266fc4f1beacaa21 1,5-7
+tests/background/generic-api-doc/execute-generic-current-capture-self-check.test.ts
+  266fc4f1beacaa21 1,38-39,43,55
+vitest.config.ts
+  266fc4f1beacaa21 1-27
+tests/generic-api-doc/normalize.test.ts
+  266fc4f1beacaa21 1,6-14,62,64,67,69,71,121,123,126,128,130-131,145,147,149-150,202-204,211-236,263-264,297-298,331
+tests/generic-api-doc/prompt.test.ts
+  266fc4f1beacaa21 1,35,38-39,48-49,58,73-75
+tests/options/sidebar-package-metadata.test.ts
+  266fc4f1beacaa21 4,13-15
+tests/options/root-layout.test.ts
+  266fc4f1beacaa21 4
+tests/options/model-settings.test.ts
+  266fc4f1beacaa21 1,21-22,26-28,32-33,37-38,42-44,48-49,52-53
+tests/background/generic-api-doc/execute-generic-extract-api-doc.test.ts
+  266fc4f1beacaa21 1,43-44,77-78,82-83,97-98
+tests/structure/tests-outside-src.test.ts
+  266fc4f1beacaa21 4,24
+tests/storages/generic-api-doc.test.ts
+  266fc4f1beacaa21 1,13,19-21,27-29,35-37,43-44,47,53-54,57-60,63,66,72,75
+tests/components/update-notice-utils.test.ts
+  266fc4f1beacaa21 1,10,18,26
+tests/options/components/settings-section.test.tsx
+  266fc4f1beacaa21 3,10,18-21,33-36
+tests/generic-api-doc/session.test.ts
+  266fc4f1beacaa21 1,28-35,38-45,73-78,82,86-88,92-93,103-106,117-119,148-151,154-155,160,168,185,203-204,215-220,230-231
+tests/generic-api-doc/picker-message.test.ts
+  266fc4f1beacaa21 1,6,15,24,27,33-35,40-42
+tests/popup/open-options.test.ts
+  266fc4f1beacaa21 1,6-8,19-21
+tests/storages/index.test.ts
+  266fc4f1beacaa21 1,5,8-14,17
+tests/background/generic-api-doc/provider.test.ts
+  266fc4f1beacaa21 1,89-91,104,106-107,112,114-117,123,125-131,133-137,139,141,143-146,165-178,207-208
+tests/generic-api-doc/dom-summary.test.ts
+  266fc4f1beacaa21 2,22-26,35
+tests/scripts/build-zip.test.ts
+  266fc4f1beacaa21 4,7-9,17,26-28,39,49-50,69
+tests/options/use-drafted-storage.test.ts
+  266fc4f1beacaa21 5,188-189,194-197,209-211,215-217,232-233,237-239,243-244,262-265
+tests/background/messages/check-version.test.ts
+  266fc4f1beacaa21 1,5-6,9,14-19,22,29-30
+tests/popup/generic/open-options.test.ts
+  266fc4f1beacaa21 1,6-8,19-20
+package.json
+  266fc4f1beacaa21 13,87
+tests/generic-api-doc/sanitize.test.ts
+  266fc4f1beacaa21 2,20-24,40-49,57-60,68,70,92,94-97,101-107,110-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.4",
+  "base_commit_sha": "5b0a0ef9860ebde075a72ae2873a8da4b61d350c",
+  "prompts": {
+    "266fc4f1beacaa21": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e9bcb-7162-7ad2-94e7-0583a0e073b7",
+        "model": "gpt-5.5"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 3581,
+      "total_deletions": 3847,
+      "accepted_lines": 1900,
+      "overriden_lines": 33
+    }
+  }
+}
