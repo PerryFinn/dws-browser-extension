@@ -1,0 +1,117 @@
+src/contents/dws-config-inline.tsx
+  14261f48d773d6c6 7-8
+src/options/components/generic-api-doc-settings.tsx
+  14261f48d773d6c6 17-18
+src/entrypoints/options/index.html
+  14261f48d773d6c6 1-12
+src/background/messages/bookmarkSearchTestModel.ts
+  14261f48d773d6c6 3,9-12
+src/entrypoints/gitlab-overlay.content.tsx
+  14261f48d773d6c6 1-16
+src/lib/extension-storage.ts
+  14261f48d773d6c6 1-120
+src/contents/gitlab-ux-optimize.ts
+  14261f48d773d6c6 5-7,9-14
+src/background/messages/openOrReplaceTab.ts
+  14261f48d773d6c6 1,38
+src/background/messages/getWindowConfig.ts
+  14261f48d773d6c6 1,11
+src/background/messages/swqaGetInterfaceDetail.ts
+  14261f48d773d6c6 1,21
+src/options/routes/settings/base/index.tsx
+  14261f48d773d6c6 2,16
+src/background/messages/checkVersion.ts
+  14261f48d773d6c6 3,104
+src/entrypoints/generic-api-doc-picker.content.tsx
+  14261f48d773d6c6 1-21
+src/contents/gitlab-inline.tsx
+  14261f48d773d6c6 4
+src/background/messages/genericTestModelConfig.ts
+  14261f48d773d6c6 3,9
+src/options/use-drafted-storage.ts
+  14261f48d773d6c6 2
+src/popup/generic/panel.tsx
+  14261f48d773d6c6 30-31
+src/background/messages/exportXLSX.ts
+  14261f48d773d6c6 1,18
+src/entrypoints/dws-config-inline.content.tsx
+  14261f48d773d6c6 1-3,5,7-16
+src/background/messages/genericExtractApiDoc.ts
+  14261f48d773d6c6 14,76
+src/components/update-notice.tsx
+  14261f48d773d6c6 6-7
+src/contents/gitlab-overlay.tsx
+  14261f48d773d6c6 6
+src/background/messages/ping.ts
+  14261f48d773d6c6 1,44
+src/storages/index.ts
+  14261f48d773d6c6 1
+src/entrypoints/options/main.tsx
+  14261f48d773d6c6 1-10
+src/utils/index.ts
+  14261f48d773d6c6 10
+src/popup/swqa/panel.tsx
+  14261f48d773d6c6 17-18
+src/entrypoints/background.ts
+  14261f48d773d6c6 1-5
+src/background/messages/parsingXLSX.ts
+  14261f48d773d6c6 1,26-34,51-54
+tests/options/use-drafted-storage.test.ts
+  14261f48d773d6c6 7,40,111
+src/entrypoints/gitlab-ux-optimize.content.ts
+  14261f48d773d6c6 1-10
+src/entrypoints/popup/index.html
+  14261f48d773d6c6 1-12
+src/background/messages/genericSelfCheckCurrentCapture.ts
+  14261f48d773d6c6 8,55
+src/popup/index.tsx
+  14261f48d773d6c6 2
+src/background/messages/fetch.ts
+  14261f48d773d6c6 1,8
+src/background/messages/bookmarkSearch.ts
+  14261f48d773d6c6 3,24
+src/lib/extension-messaging.ts
+  14261f48d773d6c6 1-137
+src/options/routes/bookmarks/index.tsx
+  14261f48d773d6c6 10-11
+src/entrypoints/gitlab-inline.content.tsx
+  14261f48d773d6c6 1-16
+src/background/messages/download.ts
+  14261f48d773d6c6 1,6
+src/options/components/bookmark-search-settings.tsx
+  14261f48d773d6c6 12
+src/wxt/content-shadow-ui.tsx
+  14261f48d773d6c6 1-103
+src/background/index.ts
+  14261f48d773d6c6 1,3,13-14,16-19,21-30,32-38,40-45
+src/background/messages/index.ts
+  14261f48d773d6c6 1-34
+src/background/messages/getActiveTab.ts
+  14261f48d773d6c6 1,14-17
+src/lib/extension-storage-hook.ts
+  14261f48d773d6c6 1-117
+src/entrypoints/popup/main.tsx
+  14261f48d773d6c6 1-10
+src/global.d.ts
+  14261f48d773d6c6 60-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.4",
+  "base_commit_sha": "681e03c2cf55d1f942dd536f1ef5dd788614ac90",
+  "prompts": {
+    "14261f48d773d6c6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e9b25-12b1-7c51-86b2-205215225dbe",
+        "model": "gpt-5.5"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 790,
+      "total_deletions": 308,
+      "accepted_lines": 1938,
+      "overriden_lines": 0
+    }
+  }
+}
