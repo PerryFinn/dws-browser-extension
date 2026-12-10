@@ -1,0 +1,35 @@
+pnpm-workspace.yaml
+  57e5926bdccd32e5 4-6
+package.json
+  57e5926bdccd32e5 20-21,24-33,42,49,54-55,58,61,64-65,74-76,78,84,87-89
+biome.jsonc
+  57e5926bdccd32e5 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.4",
+  "base_commit_sha": "f6fd1e413fd6f1b056f1572f983d3e9932c6649f",
+  "prompts": {
+    "57e5926bdccd32e5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25e19-4a3e-7923-9cc2-f44a0ed29b8a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 32,
+      "total_deletions": 28,
+      "accepted_lines": 32,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/b9794c32a3df3a3c10abc26ef408218fc30093e996389f697164f1fb0bf3503e",
+      "token_usage": {
+        "input_tokens": 158479,
+        "output_tokens": 42575,
+        "cache_read_tokens": 6298880,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
