@@ -1,0 +1,78 @@
+src/components/update-notice.tsx
+  7efbf4358e776e9c 4-5,10,13-20,28,35-36,42,70-78,82-91,93-95,125
+src/background/messages/fetch.ts
+  7efbf4358e776e9c 15-18
+src/components/update-notice-types.ts
+  7efbf4358e776e9c 1-10
+src/plasmohq-messaging.d.ts
+  7efbf4358e776e9c 1,30-33
+src/background/messages/checkVersion.ts
+  7efbf4358e776e9c 1-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.4",
+  "base_commit_sha": "0470207e07338d81df14831a85cab19099a2b2a7",
+  "prompts": {
+    "3e0450cd502c7802": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "16c853d3-6b76-4009-93e7-4235076d4518",
+        "model": "claude-opus-4.6"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 50,
+      "total_deletions": 0,
+      "accepted_lines": 50,
+      "overriden_lines": 0,
+      "token_usage": {
+        "input_tokens": 91563,
+        "output_tokens": 2560,
+        "cache_read_tokens": 84187,
+        "cache_creation_tokens": 0,
+        "total_cost": null
+      }
+    },
+    "7003a1e3c2790fa9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f0d69175-ab7d-43f8-977e-589869ad8618",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 362,
+      "total_deletions": 362,
+      "accepted_lines": 362,
+      "overriden_lines": 0,
+      "token_usage": {
+        "input_tokens": 51,
+        "output_tokens": 1622,
+        "cache_read_tokens": 84515,
+        "cache_creation_tokens": 84184,
+        "total_cost": null
+      }
+    },
+    "7efbf4358e776e9c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "165d59ab-4369-45e8-8d06-1cbbbd19285b",
+        "model": "qwen3.7-max"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 243,
+      "total_deletions": 136,
+      "accepted_lines": 202,
+      "overriden_lines": 0,
+      "token_usage": {
+        "input_tokens": 98752,
+        "output_tokens": 28896,
+        "cache_read_tokens": 2995877,
+        "cache_creation_tokens": 192279,
+        "total_cost": null
+      }
+    }
+  }
+}
