@@ -1,0 +1,28 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.4",
+  "base_commit_sha": "f40dcd6a5ae8bd30aec317551e6620306d4f4879",
+  "prompts": {
+    "3de17dc7088a9a89": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a0a2b8-66af-70f0-bb8d-e1f252b390d5",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 46,
+      "overriden_lines": 0,
+      "token_usage": {
+        "input_tokens": 74265,
+        "output_tokens": 1671,
+        "cache_read_tokens": 728448,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
