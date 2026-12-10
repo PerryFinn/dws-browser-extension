@@ -1,0 +1,27 @@
+scripts/AGENTS.md
+  14261f48d773d6c6 1-13
+AGENTS.md
+  14261f48d773d6c6 5,7-9,17,23
+README.md
+  14261f48d773d6c6 5,38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.4",
+  "base_commit_sha": "589677f1fb95d09554accf38c0808953c87789dc",
+  "prompts": {
+    "14261f48d773d6c6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e9b25-12b1-7c51-86b2-205215225dbe",
+        "model": "gpt-5.5"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 22,
+      "total_deletions": 12,
+      "accepted_lines": 1170,
+      "overriden_lines": 0
+    }
+  }
+}
