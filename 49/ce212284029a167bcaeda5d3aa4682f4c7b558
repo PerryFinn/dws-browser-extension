@@ -1,0 +1,23 @@
+.changeset/generic-api-doc-openai-compatible-only.md
+  54e4a7852e8be7d2 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.4",
+  "base_commit_sha": "49ce212284029a167bcaeda5d3aa4682f4c7b558",
+  "prompts": {
+    "54e4a7852e8be7d2": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "commit_metadata_github-copilot_49ce21228402",
+        "model": "unknown"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 8,
+      "total_deletions": 0,
+      "accepted_lines": 8,
+      "overriden_lines": 0
+    }
+  }
+}
