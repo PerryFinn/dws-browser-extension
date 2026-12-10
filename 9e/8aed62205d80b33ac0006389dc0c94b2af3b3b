@@ -1,0 +1,48 @@
+package.json
+  14261f48d773d6c6 8-9,86
+biome.jsonc
+  14261f48d773d6c6 10
+.gitignore
+  14261f48d773d6c6 33-34
+tsconfig.json
+  14261f48d773d6c6 2,4,10-11
+wxt.config.ts
+  14261f48d773d6c6 1-48
+scripts/build-zip.ts
+  14261f48d773d6c6 1-4,9-12,14-19,21-22,40-80,87,93,96,98,110-111,125-141,145
+scripts/build-zip.test.ts
+  14261f48d773d6c6 1-6,8,23,50-51,62-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.4",
+  "base_commit_sha": "9e8aed62205d80b33ac0006389dc0c94b2af3b3b",
+  "prompts": {
+    "033774f2a73451e1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e909d-dc25-7250-9a79-0a846d067e7f",
+        "model": "gpt-5.5"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 724,
+      "total_deletions": 362,
+      "accepted_lines": 718,
+      "overriden_lines": 0
+    },
+    "14261f48d773d6c6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e9b25-12b1-7c51-86b2-205215225dbe",
+        "model": "gpt-5.5"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 2791,
+      "total_deletions": 953,
+      "accepted_lines": 2341,
+      "overriden_lines": 0
+    }
+  }
+}
