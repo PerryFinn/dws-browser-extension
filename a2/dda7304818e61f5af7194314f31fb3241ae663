@@ -1,0 +1,71 @@
+src/background/generic-api-doc/provider.ts
+  6e906f182e702611 111-112,147-150,152-156,158
+src/generic-api-doc/types.ts
+  6e906f182e702611 1-2
+src/storages/generic-api-doc.ts
+  6e906f182e702611 12,14
+tests/background/generic-api-doc/provider.test.ts
+  6e906f182e702611 16,103,105-113,115-118
+tests/storages/generic-api-doc.test.ts
+  6e906f182e702611 56,59,61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.4",
+  "base_commit_sha": "a2dda7304818e61f5af7194314f31fb3241ae663",
+  "prompts": {
+    "15bebc37825bcf3a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bc3af0bd-833c-4d4b-8e8f-1c659562c2cf",
+        "model": "qwen3.7-max"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 289,
+      "total_deletions": 0,
+      "accepted_lines": 289,
+      "overriden_lines": 0,
+      "token_usage": {
+        "input_tokens": 46871,
+        "output_tokens": 21133,
+        "cache_read_tokens": 322582,
+        "cache_creation_tokens": 353157,
+        "total_cost": null
+      }
+    },
+    "6e906f182e702611": {
+      "agent_id": {
+        "tool": "github-copilot",
+        "id": "commit_metadata_github-copilot_a2dda7304818",
+        "model": "unknown"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 34,
+      "total_deletions": 0,
+      "accepted_lines": 34,
+      "overriden_lines": 0
+    },
+    "7efbf4358e776e9c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "165d59ab-4369-45e8-8d06-1cbbbd19285b",
+        "model": "qwen3.7-max"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 362,
+      "total_deletions": 362,
+      "accepted_lines": 362,
+      "overriden_lines": 0,
+      "token_usage": {
+        "input_tokens": 98812,
+        "output_tokens": 30718,
+        "cache_read_tokens": 3397501,
+        "cache_creation_tokens": 262365,
+        "total_cost": null
+      }
+    }
+  }
+}
