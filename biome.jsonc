@@ -6,6 +6,7 @@
     "includes": [
       "**",
       "!.agents/skills/**/*",
+      "!!.claude/skills",
       "!.plasmo/**/*",
       "!.output/**/*",
       "!.wxt/**/*",
