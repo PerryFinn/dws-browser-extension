@@ -1,0 +1,30 @@
+AGENTS.md
+  b0b910c2bccc6b3f 69-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.4",
+  "base_commit_sha": "5532ef47d9937b46d946bcbfa8247b858a086270",
+  "prompts": {
+    "b0b910c2bccc6b3f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ef774cb-043d-47a4-94a6-b6f211275bd6",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 366,
+      "total_deletions": 362,
+      "accepted_lines": 366,
+      "overriden_lines": 0,
+      "token_usage": {
+        "input_tokens": 4321,
+        "output_tokens": 3967,
+        "cache_read_tokens": 93316,
+        "cache_creation_tokens": 342725,
+        "total_cost": null
+      }
+    }
+  }
+}
