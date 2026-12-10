@@ -1,0 +1,23 @@
+skills-lock.json
+  266fc4f1beacaa21 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.4",
+  "base_commit_sha": "c968c2b424f96c746e4064899c09cb9eaf6f06e4",
+  "prompts": {
+    "266fc4f1beacaa21": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e9bcb-7162-7ad2-94e7-0583a0e073b7",
+        "model": "gpt-5.5"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 11,
+      "total_deletions": 0,
+      "accepted_lines": 11,
+      "overriden_lines": 0
+    }
+  }
+}
