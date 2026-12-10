@@ -1,0 +1,52 @@
+package.json
+  6c326c93b8fe19fe 36
+src/components/update-notice.tsx
+  6c326c93b8fe19fe 3-4,78-85,132,147-151,153-154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.4",
+  "base_commit_sha": "42f0d182967fdc182e3cfce247d0388da630dcdb",
+  "prompts": {
+    "6c326c93b8fe19fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5f43b5b5-0b21-4241-b121-ff6e827a4d19",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 23,
+      "total_deletions": 11,
+      "accepted_lines": 19,
+      "overriden_lines": 0,
+      "token_usage": {
+        "input_tokens": 201,
+        "output_tokens": 8645,
+        "cache_read_tokens": 1310834,
+        "cache_creation_tokens": 74696,
+        "total_cost": null
+      }
+    },
+    "b0b910c2bccc6b3f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7ef774cb-043d-47a4-94a6-b6f211275bd6",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 362,
+      "total_deletions": 362,
+      "accepted_lines": 362,
+      "overriden_lines": 0,
+      "token_usage": {
+        "input_tokens": 4342,
+        "output_tokens": 4296,
+        "cache_read_tokens": 179918,
+        "cache_creation_tokens": 343610,
+        "total_cost": null
+      }
+    }
+  }
+}
