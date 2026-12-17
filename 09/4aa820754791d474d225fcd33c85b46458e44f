@@ -1,0 +1,52 @@
+.claude/settings.local.json
+  477d67944f21dcbe 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.6",
+  "base_commit_sha": "094aa820754791d474d225fcd33c85b46458e44f",
+  "prompts": {
+    "477d67944f21dcbe": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282c5-d261-7e01-a573-7c49b78ae295",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 1,
+      "total_deletions": 11,
+      "accepted_lines": 1,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/d0f61c4e4d045c720b084ae0d6dce006153fae886614efe4478bb3b30ca3a968",
+      "token_usage": {
+        "input_tokens": 154822,
+        "output_tokens": 43328,
+        "cache_read_tokens": 5737844,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    },
+    "57e5926bdccd32e5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25e19-4a3e-7923-9cc2-f44a0ed29b8a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 0,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/de220e7e6bdedfcc010270eaaad59a2fd4514e1f361c483edf5dab8ffc8f8a9f",
+      "token_usage": {
+        "input_tokens": 163544,
+        "output_tokens": 46831,
+        "cache_read_tokens": 7690880,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
