@@ -1,0 +1,23 @@
+package.json
+  14261f48d773d6c6 18-32,36-40,42-44,49,52-53,55-56,59,63,68-70,73-74,76,81-82,84-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.6",
+  "base_commit_sha": "24c7710037f7d0f1c7b1e9fd3c97cd664bd1b4e4",
+  "prompts": {
+    "14261f48d773d6c6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e9b25-12b1-7c51-86b2-205215225dbe",
+        "model": "gpt-5.5"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 41,
+      "total_deletions": 41,
+      "accepted_lines": 1188,
+      "overriden_lines": 0
+    }
+  }
+}
