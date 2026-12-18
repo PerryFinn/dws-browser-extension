@@ -1,0 +1,33 @@
+AGENTS.md
+  26256425da88ae76 47-49
+biome.jsonc
+  26256425da88ae76 40-90,98-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.6",
+  "base_commit_sha": "0defa02973dc03f37bec672ed200a8e9963b513f",
+  "prompts": {
+    "26256425da88ae76": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "274ba029-3ad4-47d1-9f9e-a2febfcd7ab8",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 142,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/595a0951e3fe85f3814fa2f1acf11603f5211bc1c5eced29ce1732a39778bcd5",
+      "token_usage": {
+        "input_tokens": 977842,
+        "output_tokens": 172884,
+        "cache_read_tokens": 33114582,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
