@@ -1,0 +1,33 @@
+tests/components/ui/button.test.tsx
+  26256425da88ae76 1-22
+src/components/ui/button.tsx
+  26256425da88ae76 47,51-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.6",
+  "base_commit_sha": "f1625b0210107e9cd30eb7fa529cdbd7879cdcbc",
+  "prompts": {
+    "26256425da88ae76": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "274ba029-3ad4-47d1-9f9e-a2febfcd7ab8",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 2985,
+      "total_deletions": 737,
+      "accepted_lines": 2283,
+      "overriden_lines": 1,
+      "messages_url": "https://gitai.cvte.com/cas/8d7ae6bf95813dc6531e5c223bd6f3a7a53fd45cfb81ce248e849c65a898ac68",
+      "token_usage": {
+        "input_tokens": 977842,
+        "output_tokens": 171696,
+        "cache_read_tokens": 32326037,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
