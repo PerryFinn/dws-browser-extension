@@ -352,8 +352,7 @@ export type BookmarkSearchReqBody = {
 };
 
 export type BookmarkSearchResBody =
-  | { success: true; matches: BookmarkSearchMatch[]; truncated: boolean }
-  | { success: false; message: string };
+  { success: true; matches: BookmarkSearchMatch[]; truncated: boolean } | { success: false; message: string };
 
 const MAX_PROMPT_TOKENS = 30000;
 

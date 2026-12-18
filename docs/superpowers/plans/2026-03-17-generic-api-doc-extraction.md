@@ -356,8 +356,7 @@ export type GenericTestModelConfigResBody = { success: true } | { success: false
 ```ts
 export type GenericExtractApiDocReqBody = { config: GenericModelConfig; context: GenericCaptureContext };
 export type GenericExtractApiDocResBody =
-  | { success: true; data: GenericExtractionResult }
-  | { success: false; message: string };
+  { success: true; data: GenericExtractionResult } | { success: false; message: string };
 ```
 
 要求：

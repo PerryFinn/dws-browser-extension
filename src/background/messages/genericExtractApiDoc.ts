@@ -17,8 +17,7 @@ export interface GenericExtractApiDocReqBody {
   config: GenericModelConfig;
 }
 export type GenericExtractApiDocResBody =
-  | { success: true; data: GenericExtractionResult }
-  | { success: false; message: string };
+  { success: true; data: GenericExtractionResult } | { success: false; message: string };
 
 interface ExecuteGenericExtractApiDocOptions {
   session: GenericCaptureSession;

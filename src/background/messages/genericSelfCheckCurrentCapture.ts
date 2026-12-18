@@ -16,8 +16,7 @@ export type GenericSelfCheckCurrentCaptureReqBody = {
 };
 
 export type GenericSelfCheckCurrentCaptureResBody =
-  | { success: true; message: string }
-  | { success: false; message: string };
+  { success: true; message: string } | { success: false; message: string };
 
 interface ExecuteGenericCurrentCaptureSelfCheckOptions {
   session: GenericCaptureSession;

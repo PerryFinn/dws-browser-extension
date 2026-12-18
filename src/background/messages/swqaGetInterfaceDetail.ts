@@ -8,12 +8,10 @@ export type SwqaGetInterfaceDetailReqBody = {
 };
 
 export type SwqaGetInterfaceDetailResBody =
-  | { success: true; data: RawSwqaDetailResponse }
-  | { success: false; message: string; status?: number };
+  { success: true; data: RawSwqaDetailResponse } | { success: false; message: string; status?: number };
 
 type InjectedResult =
-  | { ok: true; status: number; data: RawSwqaDetailResponse }
-  | { ok: false; status: number; error: string | null };
+  { ok: true; status: number; data: RawSwqaDetailResponse } | { ok: false; status: number; error: string | null };
 
 /**
  * 在页面 MAIN world 发起同源请求，确保带上站点的 cookie / token。
