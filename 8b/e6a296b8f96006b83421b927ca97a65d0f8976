@@ -1,0 +1,33 @@
+cspell.json
+  26256425da88ae76 1-5
+.zed/settings.json
+  26256425da88ae76 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.6",
+  "base_commit_sha": "8be6a296b8f96006b83421b927ca97a65d0f8976",
+  "prompts": {
+    "26256425da88ae76": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "274ba029-3ad4-47d1-9f9e-a2febfcd7ab8",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 1,
+      "accepted_lines": 70,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/8e8bb545e89361feb9493c95caebb1e79b9e032b317776636f50f0484cf3938a",
+      "token_usage": {
+        "input_tokens": 977842,
+        "output_tokens": 173655,
+        "cache_read_tokens": 33511395,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
