@@ -1,0 +1,51 @@
+package.json
+  f1b5b93816e88c8b 9,11-12,17,110-118
+tests/scripts/build-zip.test.ts
+  f1b5b93816e88c8b 4,70,73-75,81-84
+scripts/build-zip.ts
+  f1b5b93816e88c8b 111-114
+scripts/build-upload.ts
+  f1b5b93816e88c8b 43
+biome.jsonc
+  f1b5b93816e88c8b 20
+AGENTS.md
+  f1b5b93816e88c8b 29-41,45,52,56,64-66
+README.md
+  f1b5b93816e88c8b 36,44,51-59,95,98
+scripts/AGENTS.md
+  f1b5b93816e88c8b 6,12-13,18
+.claude/settings.local.json
+  f1b5b93816e88c8b 3
+bunfig.toml
+  f1b5b93816e88c8b 1-6
+.vscode/launch.json
+  f1b5b93816e88c8b 10-12,15-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.6",
+  "base_commit_sha": "11d76271301f369f4b7bf3649c6fe72b9c8bef78",
+  "prompts": {
+    "f1b5b93816e88c8b": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "e8b756aa-1a1d-4cbf-9aad-f27a950d1f7a",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 88,
+      "total_deletions": 103,
+      "accepted_lines": 76,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/dd73000cd5c07c1e6f0f39afca827a0f593f058f949f8ccb5efc835ce5caa58a",
+      "token_usage": {
+        "input_tokens": 212400,
+        "output_tokens": 94112,
+        "cache_read_tokens": 10545059,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
