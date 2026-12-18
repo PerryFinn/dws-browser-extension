@@ -4,6 +4,7 @@
 
 - 遇到含义不直观的设置项时，要在标题旁提供问号提示，用具体例子说明开启效果和关闭行为，并确保查看提示不会切换开关。
 - 遇到新增可选的页面显示增强功能时，要同时提供设置页开关，并明确默认值与关闭后的恢复行为。
+- `src/style.css` 中 `@plugin "daisyui"` 会将 `--border` 覆盖为 `1px`，导致 `border-border` / `ring-border` 失效并退化为 `currentColor`；新增界面边框优先使用 `border-input` / `ring-input` 或显式色阶类（如 `border-zinc-200`）。
 
 ## 项目结构与模块组织
 
@@ -16,6 +17,12 @@
 - `src/components`：共享组件（`ui`、`catalyst-ui-kit`、`complex-ui`）。
 - `src/utils`、`src/services`、`src/storages`：工具函数、服务调用与存储封装。
 - `assets`：静态资源；`scripts`：构建/上传脚本；`docs`：工程文档。
+
+### 组件开发与组件博物馆
+
+- 临时开发或复刻组件统一放在 `src/options/routes/lab/-canvas.tsx`（仅 `import.meta.env.DEV` 可见且不进入生产包），拆分草稿放在同级 `-wip/` 目录。
+- 完成后迁入 `src/components/complex-ui/`，同步在 `src/options/routes/museum/-registry.ts` 注册，并补充 `-demos/` 懒加载演示（资源需离线自包含，不依赖外链）与 `-components/exhibit-cover.tsx` 纯静态封面，同时恢复 `-canvas.tsx` 并清理 `-wip/`。
+- `tests/options/museum-registry.test.ts` 会校验 `src/components/complex-ui/` 与博物馆注册表一一对应；在 `complex-ui/` 新增组件时需一并注册。
 
 ## 构建、测试与开发命令
 
@@ -42,7 +49,8 @@
 - 文件名优先使用 kebab-case，例如 `copy-btn.tsx`、`getActiveTab.ts`。
 - 路径处理优先使用 `pathe`，不要新增 `node:path` 用法。
 - TanStack 路由文件遵循约定命名，如 `__root.tsx`、`$postId.tsx`。
-- 不要手动编辑生成文件（如 `src/options/routeTree.gen.ts`）。
+- `src/options/routes/` 下的非路由辅助文件/目录以 `-` 开头（与 `tsr.config.json` 一致）。
+- 不要手动编辑生成文件（如 `src/options/routeTree.gen.ts`）；未启动 `pnpm dev` 时，增删改路由文件后需运行 `pnpm exec tsr generate` 重新生成（`pnpm verify` 不会自动刷新路由树）。
 
 ## 测试指南
 
