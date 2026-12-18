@@ -108,8 +108,10 @@ export const runBuildZip = ({
       renamedFiles.push([hiddenPath, filePath]);
     }
 
-    runCommandImpl(join(workingDirectory, "node_modules/.bin/tsr"), ["generate"], workingDirectory);
-    runCommandImpl(join(workingDirectory, "node_modules/.bin/wxt"), ["zip"], workingDirectory);
+    // 通过 `bun --bun run <bin>` 调用本地可执行文件，确保直接执行 `bun scripts/build-zip.ts` 时
+    // 也会向子进程注入 `node -> bun` shim，避免回落到系统 Node.js 或在无 Node 环境下失败。
+    runCommandImpl(process.execPath, ["--bun", "run", "tsr", "generate"], workingDirectory);
+    runCommandImpl(process.execPath, ["--bun", "run", "wxt", "zip"], workingDirectory);
     copyOutputZipFiles(workingDirectory);
   } finally {
     for (const [hiddenPath, originalPath] of renamedFiles.reverse()) {

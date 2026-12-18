@@ -6,15 +6,15 @@
   "author": "chenpengfei@cvte.com",
   "type": "module",
   "scripts": {
-    "postinstall": "wxt prepare",
+    "postinstall": "bun --bun run wxt prepare",
     "dev": "conc \"tsr watch\" \"wxt\"",
-    "build-zip": "tsx scripts/build-zip.ts",
-    "build": "tsx scripts/build-upload.ts",
+    "build-zip": "bun scripts/build-zip.ts",
+    "build": "bun scripts/build-upload.ts",
     "package": "wxt zip",
     "test": "vitest run",
     "lint": "biome check --write .",
     "check:types": "tsc --noEmit",
-    "verify": "pnpm lint && pnpm check:types && pnpm test"
+    "verify": "bun run lint && bun run check:types && bun run test"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.132",
@@ -82,7 +82,6 @@
     "prettier": "3.10.1",
     "tailwindcss": "^4.3.5",
     "tar-stream": "^3.3.0",
-    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2",
@@ -108,9 +107,13 @@
     ]
   },
   "homepage": "https://ai.cvte.com",
-  "packageManager": "pnpm@11.21.0",
-  "volta": {
-    "node": "24.13.1",
-    "pnpm": "11.21.0"
-  }
+  "trustedDependencies": [
+    "@parcel/watcher"
+  ],
+  "overrides": {
+    "multimatch@8.0.0": {
+      "minimatch": "11.0.12"
+    }
+  },
+  "packageManager": "bun@1.4.4"
 }

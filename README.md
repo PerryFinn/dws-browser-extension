@@ -33,7 +33,7 @@
 ## 开发
 
 ```bash
-pnpm dev
+bun run dev
 ```
 
 打开浏览器并加载 `dist/chrome-mv3-dev` 目录。
@@ -41,22 +41,22 @@ pnpm dev
 ### 添加公共组件
 
 ```bash
-pnpm dlx shadcn@latest add dialog
+bunx --bun shadcn@latest add dialog
 ```
 
 更多指导请参考 [shadcn/cli](https://ui.shadcn.com/docs/cli)。
 
 ### 常用命令
 
-| 命令               | 说明                               |
-| ------------------ | ---------------------------------- |
-| `pnpm dev`         | 启动开发服务器                     |
-| `pnpm test`        | 运行全部测试用例                   |
-| `pnpm lint`        | Biome 检查与自动修复               |
-| `pnpm check:types` | TypeScript 类型检查                |
-| `pnpm verify`      | 基础校验（lint + 类型检查 + 测试） |
-| `pnpm build-zip`   | 生成路由产物并输出 zip 包          |
-| `pnpm package`     | 打包扩展                           |
+| 命令                  | 说明                                        |
+| --------------------- | ------------------------------------------- |
+| `bun run dev`         | 启动开发服务器                              |
+| `bun run test`        | 运行全部 Vitest 测试用例（勿用 `bun test`） |
+| `bun run lint`        | Biome 检查与自动修复                        |
+| `bun run check:types` | TypeScript 类型检查                         |
+| `bun run verify`      | 基础校验（lint + 类型检查 + 测试）          |
+| `bun run build-zip`   | 生成路由产物并输出 zip 包                   |
+| `bun run package`     | 打包扩展                                    |
 
 ### 状态与生命周期
 
@@ -92,7 +92,7 @@ Generic session 的初始化、清空、采集和提取回写统一由 backgroun
 ## 生产构建
 
 ```bash
-pnpm build
+bun run build
 ```
 
-构建 zip 并上传到 CDN，仅在确认发布目标后使用。只需本地安装包时，运行 `pnpm build-zip`，产物输出到 `build/`。
+构建 zip 并上传到 CDN，仅在确认发布目标后使用。只需本地安装包时，运行 `bun run build-zip`，产物输出到 `build/`。

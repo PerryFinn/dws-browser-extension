@@ -7,34 +7,13 @@
      */
 
     {
-      "name": "调试 tsx 脚本",
-      "type": "node",
+      // 需要安装 VS Code 扩展 oven.bun-vscode
+      "name": "调试 Bun 脚本",
+      "type": "bun",
       "request": "launch",
-
-      // Debug current file in VSCode
       "program": "${file}",
-
-      /*
-       * Path to tsx binary
-       * Assuming locally installed
-       */
-      "runtimeExecutable": "tsx",
-
-      /*
-       * Open terminal when debugging starts (Optional)
-       * Useful to see console.logs
-       */
-      "console": "internalConsole",
-      "internalConsoleOptions": "openOnSessionStart",
-
-      // Files to exclude from debugger (e.g. call stack)
-      "skipFiles": [
-        // Node.js internal core modules
-        "<node_internals>/**",
-
-        // Ignore all dependencies (optional)
-        "${workspaceFolder}/node_modules/**"
-      ]
+      "cwd": "${workspaceFolder}",
+      "stopOnEntry": false
     }
   ]
 }

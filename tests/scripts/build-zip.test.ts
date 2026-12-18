@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import { pathToFileURL } from "node:url";
-import { basename, join } from "pathe";
+import { join } from "pathe";
 import { expect, test } from "vitest";
 import { isMainModule, runBuildZip } from "../../scripts/build-zip.js";
 
@@ -67,15 +67,21 @@ test("runBuildZip 会从 dist 目录复制 WXT zip 产物到 build 目录", () =
   const zipFile = join(distDir, "breeze-0.4.1-chrome.zip");
   const copiedZipFile = join(rootDir, "build", "breeze-0.4.1-chrome.zip");
   fs.mkdirSync(srcDir, { recursive: true });
+  const invocations: Array<[string, string[]]> = [];
   runBuildZip({
     rootDir,
-    runCommand: (command) => {
-      if (basename(command) === "wxt") {
+    runCommand: (command, args) => {
+      invocations.push([command, args]);
+      if (args.at(2) === "wxt") {
         fs.mkdirSync(distDir, { recursive: true });
         fs.writeFileSync(zipFile, "zip content");
       }
     }
   });
+  expect(invocations).toEqual([
+    [process.execPath, ["--bun", "run", "tsr", "generate"]],
+    [process.execPath, ["--bun", "run", "wxt", "zip"]]
+  ]);
   expect(fs.readFileSync(copiedZipFile, "utf8")).toBe("zip content");
   fs.rmSync(rootDir, { recursive: true, force: true });
 });

@@ -26,32 +26,34 @@
 
 ## 构建、测试与开发命令
 
-- `pnpm dev`：并行启动 `tsr watch` 与 `wxt dev`，用于本地开发。
-- `pnpm lint`：执行 Biome 检查并自动修复格式与部分规则问题。
-- `pnpm check:types`：执行 TypeScript 类型检查（不产出构建文件）。
-- `pnpm test`：使用 Vitest 执行 `tests/**/*.test.ts(x)`。
-- `pnpm verify`：执行基础校验（当前为 `pnpm lint && pnpm check:types && pnpm test`）。
-- `pnpm build-zip`：生成路由产物并输出 zip 包到 `build/`。
-- `pnpm build`：执行 `scripts/build-upload.ts`（构建并上传 CDN），仅在发布场景使用。
-- `pnpm package`：通过 WXT 打包扩展。
-- `pnpm changeset`：创建版本变更记录（写入 `.changeset/*.md`）。
-- `pnpm changeset version`：根据 changeset 更新版本号并写入 `CHANGELOG.md`。
-- `pnpm changeset status`：查看待发布的变更摘要。
+本仓库使用 Bun 作为包管理器与运行时（`bunfig.toml` 已配置 `linker = "isolated"` 与 `[run] bun = true`，通过 `bun run` 执行时强制使用 Bun 运行时；执行 `bunx` 时需显式加 `--bun`）。
+
+- `bun run dev`：并行启动 `tsr watch` 与 `wxt dev`，用于本地开发。
+- `bun run lint`：执行 Biome 检查并自动修复格式与部分规则问题。
+- `bun run check:types`：执行 TypeScript 类型检查（不产出构建文件）。
+- `bun run test`：使用 Vitest 执行 `tests/**/*.test.ts(x)`（不要直接运行 `bun test`，否则会调用 Bun 内置测试运行器）。
+- `bun run verify`：执行基础校验（当前为 `bun run lint && bun run check:types && bun run test`）。
+- `bun run build-zip`：生成路由产物并输出 zip 包到 `build/`。
+- `bun run build`：执行 `scripts/build-upload.ts`（构建并上传 CDN），仅在发布场景使用。
+- `bun run package`：通过 WXT 打包扩展。
+- `bunx --bun changeset`：创建版本变更记录（写入 `.changeset/*.md`）。
+- `bunx --bun changeset version`：根据 changeset 更新版本号并写入 `CHANGELOG.md`。
+- `bunx --bun changeset status`：查看待发布的变更摘要。
 
 ## 任务完成标准
 
-在完成代码变更（新增/修改/重构等）后，无需运行 `pnpm dev`，通常已手动开启，但**必须**运行 `pnpm run verify` 确保代码质量与规范；若有错误，修复后再次执行 `pnpm run verify`。
+在完成代码变更（新增/修改/重构等）后，无需运行 `bun run dev`，通常已手动开启，但**必须**运行 `bun run verify` 确保代码质量与规范；若有错误，修复后再次执行 `bun run verify`。
 
 ## 代码风格与命名规范
 
 格式、导入排序、文件命名与导入限制均由 `biome.jsonc` 程序化校验，此处仅保留无法由 Biome 判断的约定：
 
 - `src/options/routes/` 采用 TanStack Router 目录式约定（如 `__root.tsx`、`$postId.tsx`）；非路由辅助文件/目录以 `-` 开头（与 `tsr.config.json` 一致），避免被自动生成为路由。
-- 不要手动编辑生成文件（如 `src/options/routeTree.gen.ts`）；未启动 `pnpm dev` 时，增删改路由文件后需运行 `pnpm exec tsr generate` 重新生成（`pnpm verify` 不会自动刷新路由树）。
+- 不要手动编辑生成文件（如 `src/options/routeTree.gen.ts`）；未启动 `bun run dev` 时，增删改路由文件后需运行 `bunx --bun tsr generate` 重新生成（`bun run verify` 不会自动刷新路由树）。
 
 ## 测试指南
 
-- PR 最低验证要求：运行 `pnpm verify`，并手动冒烟验证 popup/options/content-script 关键路径。
+- PR 最低验证要求：运行 `bun run verify`，并手动冒烟验证 popup/options/content-script 关键路径。
 - 测试文件统一放在仓库顶层 `tests/`；业务代码按 `src/` 镜像目录组织，例如 `tests/popup/generic/*.test.ts`。
 - `scripts/*` 的测试放在 `tests/scripts/`，不要放在 `scripts/` 目录内。
 - 不要把 `*.test.ts` 或 `*.test.tsx` 放在 `src/` 内，尤其是 `src/background/messages`、`src/contents`、`src/options/routes` 这类约定式入口目录。
@@ -59,9 +61,9 @@
 ## Changeset 版本变更流程
 
 - 用户可感知变更（`feat`、行为变更的 `fix`）提交 PR 时，需新增 changeset 文件。
-- 执行 `pnpm changeset`，按提示选择包与版本级别（通常为 `patch`）。
-- 合并前确认 `.changeset/*.md` 已提交；发布前执行 `pnpm changeset version` 生成最终版本与日志。
-- 示例流程：`pnpm changeset` → `pnpm verify` → 提交 PR → 发布前 `pnpm changeset version`。
+- 执行 `bunx --bun changeset`，按提示选择包与版本级别（通常为 `patch`）。
+- 合并前确认 `.changeset/*.md` 已提交；发布前执行 `bunx --bun changeset version` 生成最终版本与日志。
+- 示例流程：`bunx --bun changeset` → `bun run verify` → 提交 PR → 发布前 `bunx --bun changeset version`。
 
 ## 提交与 Pull Request 规范
 

@@ -1,11 +1,6 @@
 {
   "permissions": {
-    "allow": [
-      "Bash(pnpm check:types)",
-      "Bash(pnpm verify *)",
-      "WebSearch",
-      "WebFetch(domain:tanstack.com)"
-    ]
+    "allow": ["Bash(bun run check:types)", "Bash(bun run verify *)", "WebSearch", "WebFetch(domain:tanstack.com)"]
   },
   "skillOverrides": {
     "dify-dsl-generator": "off"
