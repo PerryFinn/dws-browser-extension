@@ -44,12 +44,9 @@
 
 ## 代码风格与命名规范
 
-- 使用 TypeScript，2 空格缩进，分号，双引号，行宽上限 120。
-- 以 `biome.jsonc` 为主规范；Prettier 用于导入排序。
-- 文件名优先使用 kebab-case，例如 `copy-btn.tsx`、`getActiveTab.ts`。
-- 路径处理优先使用 `pathe`，不要新增 `node:path` 用法。
-- TanStack 路由文件遵循约定命名，如 `__root.tsx`、`$postId.tsx`。
-- `src/options/routes/` 下的非路由辅助文件/目录以 `-` 开头（与 `tsr.config.json` 一致）。
+格式、导入排序、文件命名与导入限制均由 `biome.jsonc` 程序化校验，此处仅保留无法由 Biome 判断的约定：
+
+- `src/options/routes/` 采用 TanStack Router 目录式约定（如 `__root.tsx`、`$postId.tsx`）；非路由辅助文件/目录以 `-` 开头（与 `tsr.config.json` 一致），避免被自动生成为路由。
 - 不要手动编辑生成文件（如 `src/options/routeTree.gen.ts`）；未启动 `pnpm dev` 时，增删改路由文件后需运行 `pnpm exec tsr generate` 重新生成（`pnpm verify` 不会自动刷新路由树）。
 
 ## 测试指南

@@ -37,6 +37,57 @@
       "includes": [".changeset/*.md"],
       // Changesets 依赖起始 YAML frontmatter，Markdown 格式化会将包名误转成标题。
       "formatter": { "enabled": false }
+    },
+    {
+      "includes": ["src/background/messages/**/*.ts"],
+      // 后台消息文件名与消息名一一对应（含 exportXLSX / parsingXLSX 等缩写），沿用 camelCase。
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "filenameCases": ["camelCase"],
+                "strictCase": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/options/routes/**/*"],
+      // 允许 TanStack Router 目录式约定前缀：__root、_layout 与 tsr.config.json 的 `-` 忽略前缀。
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "match": "(?:__|_|-)?(.+?)[.](.+)",
+                "filenameCases": ["kebab-case"]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/options/routes/**/$*"],
+      // TanStack Router 动态参数文件（如 $postId.tsx、$id.tsx）直接映射为 JS 参数名，使用 camelCase。
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "match": "[$](.+?)[.](.+)",
+                "filenameCases": ["camelCase"]
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
@@ -44,6 +95,27 @@
     "enabled": true,
     "rules": {
       "preset": "recommended",
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "path": "请使用 pathe 替代 path / node:path。",
+              "path/posix": "请使用 pathe 替代 path / node:path。",
+              "path/win32": "请使用 pathe 替代 path / node:path。",
+              "node:path": "请使用 pathe 替代 node:path。",
+              "node:path/posix": "请使用 pathe 替代 node:path。",
+              "node:path/win32": "请使用 pathe 替代 node:path。"
+            }
+          }
+        },
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["kebab-case"]
+          }
+        }
+      },
       "suspicious": {
         "noExplicitAny": "warn",
         "noUnknownAtRules": {
