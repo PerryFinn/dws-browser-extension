@@ -1,0 +1,43 @@
+src/background/messages/genericSelfCheckCurrentCapture.ts
+  312d8ffc7ecdeae3 19
+src/popup/generic/quick-extract.ts
+  312d8ffc7ecdeae3 20
+docs/superpowers/plans/2026-03-17-generic-api-doc-extraction.md
+  312d8ffc7ecdeae3 359
+src/background/messages/bookmarkSearch.ts
+  312d8ffc7ecdeae3 19
+docs/superpowers/plans/2026-05-13-smart-bookmark-search.md
+  312d8ffc7ecdeae3 355
+src/background/messages/swqaGetInterfaceDetail.ts
+  312d8ffc7ecdeae3 11,14
+src/background/messages/genericExtractApiDoc.ts
+  312d8ffc7ecdeae3 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.6",
+  "base_commit_sha": "d1995973f54842be225661eb93d6cbf565649d97",
+  "prompts": {
+    "312d8ffc7ecdeae3": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "f0f04400-f86a-4a2d-9b4b-c78003a3a541",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 10,
+      "total_deletions": 20,
+      "accepted_lines": 10,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/ead459fb0eb4c5ad0a06aa8bc78200cf9d3ce9e81ad1e8be8506e4c43c47a085",
+      "token_usage": {
+        "input_tokens": 855593,
+        "output_tokens": 104984,
+        "cache_read_tokens": 19158462,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
