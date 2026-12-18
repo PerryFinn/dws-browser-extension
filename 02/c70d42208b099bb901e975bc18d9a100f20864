@@ -1,0 +1,80 @@
+src/components/complex-ui/flight-check-in/boarding-pass.tsx
+  3ab3ebd78b2cf460 1-353
+src/components/complex-ui/flight-check-in/flying-overlay.tsx
+  3ab3ebd78b2cf460 1-200
+tests/components/complex-ui/flight-check-in-utils.test.ts
+  3ab3ebd78b2cf460 1-103
+src/components/complex-ui/flight-check-in/step-card.tsx
+  3ab3ebd78b2cf460 1-137
+tests/components/complex-ui/flight-check-in.test.tsx
+  3ab3ebd78b2cf460 1-262
+src/components/complex-ui/flight-check-in/slot-text.tsx
+  3ab3ebd78b2cf460 1-64
+src/components/complex-ui/flight-check-in/constants.ts
+  3ab3ebd78b2cf460 1-237
+src/components/complex-ui/flight-check-in/passport-scanner.tsx
+  3ab3ebd78b2cf460 1-200
+src/components/complex-ui/flight-check-in/seat-picker.tsx
+  3ab3ebd78b2cf460 1-137
+src/components/complex-ui/flight-check-in/types.ts
+  3ab3ebd78b2cf460 1-134
+src/components/complex-ui/flight-check-in/flight-check-in.tsx
+  3ab3ebd78b2cf460 1-900
+src/components/complex-ui/flight-check-in/baggage-picker.tsx
+  3ab3ebd78b2cf460 1-177
+src/components/complex-ui/flight-check-in/flight-check-in.css
+  3ab3ebd78b2cf460 1-61
+src/components/complex-ui/flight-check-in/index.ts
+  3ab3ebd78b2cf460 1-23
+src/style.css
+  3ab3ebd78b2cf460 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.6",
+  "base_commit_sha": "02c70d42208b099bb901e975bc18d9a100f20864",
+  "prompts": {
+    "3ab3ebd78b2cf460": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "1ce52e53-85fc-4306-b754-26a83fe358ec",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 3350,
+      "total_deletions": 362,
+      "accepted_lines": 2989,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/bdb161cbe640440806efa6bd5395f6dcb857807d02da10a4786e0405ab696a9f",
+      "token_usage": {
+        "input_tokens": 0,
+        "output_tokens": 164795,
+        "cache_read_tokens": 14177674,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    },
+    "477d67944f21dcbe": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a282c5-d261-7e01-a573-7c49b78ae295",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 0,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/98d5442f8697887d925b7b0d1d2c33964d8903cae03a74900eebb4e0cef2ef8d",
+      "token_usage": {
+        "input_tokens": 161499,
+        "output_tokens": 46007,
+        "cache_read_tokens": 6682952,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
