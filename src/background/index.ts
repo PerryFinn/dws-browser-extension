@@ -41,5 +41,6 @@ export const setupBackground = () => {
     console.log("用户关闭浏览器时，插件会被停止。插件可以监听chrome.runtime.onSuspend事件，保存数据，清理资源等");
   });
 
-  chrome.runtime.setUninstallURL("https://dws.seewo.com/");
+  // 暂未确定卸载后跳转的网页，先注释保留
+  // chrome.runtime.setUninstallURL("https://dws.seewo.com/");
 };
