@@ -1,0 +1,31 @@
+src/background/index.ts
+  312d8ffc7ecdeae3 44-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.6",
+  "base_commit_sha": "e8edbf95627a957752e5f19f44699ecc11c1ebbb",
+  "prompts": {
+    "312d8ffc7ecdeae3": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "f0f04400-f86a-4a2d-9b4b-c78003a3a541",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 2,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/c1c50ad2cb56ebb17b0565b4d1e798270aa6f54d391da515929fb91822dfe27b",
+      "token_usage": {
+        "input_tokens": 855593,
+        "output_tokens": 104984,
+        "cache_read_tokens": 19158462,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
