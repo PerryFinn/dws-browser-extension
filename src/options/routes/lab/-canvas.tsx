@@ -1,16 +1,21 @@
-import { FlaskConical } from "lucide-react";
+import { useCallback, useRef } from "react";
 import { Badge } from "@/components/ui/badge";
 import { ComponentStage } from "@/options/components/component-stage";
+import { IntentRuleCard, type IntentRuleCardHandle } from "./-wip/intent-rule-card";
 
 /**
  * 组件开发实验所（单文件自由画布，仅在开发环境加载，不会进入生产构建）。
  *
- * 使用建议：
- * 1. 临时草稿文件可放在 `src/options/routes/lab/-wip/` 下（以 `-` 开头，不会被识别为路由）。
- * 2. 直接在下方替换为正在开发或复刻的组件；若需要纯白板，可移除外层 ComponentStage。
- * 3. 完成后移入 `src/components/complex-ui/` 并在 `museum/-registry.ts` 注册，同时恢复本文件。
+ * 当前挂载复刻实验组件：IntentRuleCard（自然语言意图规则编排卡片）。
  */
 export default function LabCanvas() {
+  const cardRef = useRef<IntentRuleCardHandle>(null);
+
+  const handleStageReset = useCallback(() => {
+    cardRef.current?.reset();
+    return true;
+  }, []);
+
   return (
     <div className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col gap-5 pb-4">
       <header className="flex flex-col gap-2">
@@ -21,36 +26,28 @@ export default function LabCanvas() {
           </Badge>
         </div>
         <p className="max-w-2xl text-sm text-muted-foreground">
-          用于临时开发、复刻与调试组件的独立画布。生产构建会自动剔除本页及临时实验代码，完成后再整理收编到组件博物馆。
+          用于临时开发、复刻与调试组件的独立画布。当前正在调试{" "}
+          <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">IntentRuleCard</code>
+          （自然语言意图规则卡片）。点击「Set it
+          up」解析编排后，可任意悬停或点击全部步骤标签与原文短语进行溯源与参数切换。
         </p>
       </header>
 
       <ComponentStage
         theme="light"
         layout="center"
-        backdrop="dots"
-        stageLabel="组件开发实验画布"
+        backdrop="plain"
+        stageLabel="IntentRuleCard 实验画布"
+        onReset={handleStageReset}
         toolbarLeading={
           <code className="rounded bg-background/80 px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
-            src/options/routes/lab/-canvas.tsx
+            src/options/routes/lab/-wip/intent-rule-card
           </code>
         }
       >
-        <div className="flex max-w-md flex-col items-center gap-3 rounded-2xl border border-dashed border-input bg-background/80 p-8 text-center text-foreground backdrop-blur-xs">
-          <div className="flex size-11 items-center justify-center rounded-full bg-muted text-muted-foreground">
-            <FlaskConical className="size-5" aria-hidden="true" />
-          </div>
-          <div className="space-y-1">
-            <p className="text-sm font-semibold">实验画布已就绪</p>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              编辑{" "}
-              <code className="rounded bg-muted px-1 py-0.5 font-mono text-[11px] text-foreground">
-                src/options/routes/lab/-canvas.tsx
-              </code>{" "}
-              直接挂载待调试的组件；临时拆分文件可放在同级{" "}
-              <code className="rounded bg-muted px-1 py-0.5 font-mono text-[11px] text-foreground">-wip/</code> 目录。
-            </p>
-          </div>
+        {/* 顶部固定锚定高度容器（预留运行态预览与行内编辑面板同时展开高度），确保卡片顶边始终静止不跳动 */}
+        <div className="flex min-h-[650px] w-full items-start justify-center pt-5 pb-6">
+          <IntentRuleCard ref={cardRef} />
         </div>
       </ComponentStage>
     </div>
