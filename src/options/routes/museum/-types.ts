@@ -8,6 +8,7 @@ export type MuseumCategoryFilter = "all" | MuseumCategory;
 export type MuseumStatus = "in-use" | "collection";
 
 export type MuseumExhibitId =
+  | "intent-rule-card"
   | "flight-check-in"
   | "expandable"
   | "family-button"

@@ -33,6 +33,18 @@ const VALID_CATEGORIES = new Set<string>(Object.keys(MUSEUM_CATEGORY_LABELS));
 
 export const MUSEUM_EXHIBITS: readonly MuseumExhibit[] = [
   {
+    id: "intent-rule-card",
+    name: "IntentRuleCard",
+    title: "自然语言意图规则卡片",
+    summary: "将一句自然语言拆解为可校验管线步骤，支持短语飞入变形、行内歧义澄清、全胶囊双向溯源编辑与按位滚槽倒计时。",
+    category: "interaction",
+    status: "collection",
+    tags: ["自然语言编排", "飞行变形", "双向溯源"],
+    sourcePath: "src/components/complex-ui/intent-rule-card",
+    stage: { theme: "light", layout: "center", backdrop: "plain" },
+    loadDemo: () => import("./-demos/intent-rule-card")
+  },
+  {
     id: "flight-check-in",
     name: "FlightCheckIn",
     title: "航班值机卡片",

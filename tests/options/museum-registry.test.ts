@@ -16,7 +16,7 @@ const currentDir = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(currentDir, "..", "..");
 
 describe("museum registry", () => {
-  test("收录 complex-ui 全部 8 个组件，且 id 唯一、源码路径均真实存在", () => {
+  test("收录 complex-ui 全部 9 个组件，且 id 唯一、源码路径与懒加载演示均真实存在", () => {
     const complexUiDir = join(projectRoot, "src/components/complex-ui");
     const diskIds = fs
       .readdirSync(complexUiDir, { withFileTypes: true })
@@ -27,14 +27,19 @@ describe("museum registry", () => {
     const registeredIds = MUSEUM_EXHIBITS.map((exhibit) => exhibit.id);
     expect(new Set(registeredIds).size).toBe(registeredIds.length);
     expect([...registeredIds].sort()).toEqual(diskIds);
-    expect(MUSEUM_EXHIBITS).toHaveLength(8);
+    expect(MUSEUM_EXHIBITS).toHaveLength(9);
 
     for (const exhibit of MUSEUM_EXHIBITS) {
       expect(fs.existsSync(join(projectRoot, exhibit.sourcePath)), `缺少源码路径：${exhibit.sourcePath}`).toBe(true);
+      expect(
+        fs.existsSync(join(projectRoot, `src/options/routes/museum/-demos/${exhibit.id}.tsx`)),
+        `缺少博物馆懒加载演示：${exhibit.id}`
+      ).toBe(true);
     }
   });
 
   test("getMuseumExhibitById 能准确命中或返回 undefined", () => {
+    expect(getMuseumExhibitById("intent-rule-card")?.name).toBe("IntentRuleCard");
     expect(getMuseumExhibitById("flight-check-in")?.name).toBe("FlightCheckIn");
     expect(getMuseumExhibitById("not-exists")).toBeUndefined();
   });
@@ -54,7 +59,7 @@ describe("museum registry", () => {
   });
 
   test("filterMuseumExhibits 支持分类、大小写不敏感关键词与空结果", () => {
-    expect(filterMuseumExhibits(MUSEUM_EXHIBITS, {})).toHaveLength(8);
+    expect(filterMuseumExhibits(MUSEUM_EXHIBITS, {})).toHaveLength(9);
     expect(filterMuseumExhibits(MUSEUM_EXHIBITS, { category: "text" }).map((item) => item.id)).toEqual([
       "sparkles-text",
       "text-generate-effect"

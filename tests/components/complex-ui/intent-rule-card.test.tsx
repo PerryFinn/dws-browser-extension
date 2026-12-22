@@ -15,8 +15,8 @@ import {
   resolveClarificationQuestion,
   resolvePillDisplayLabel,
   resolvePromptTokenDisplayText
-} from "@/options/routes/lab/-wip/intent-rule-card";
-import { renderElement } from "../helpers/react";
+} from "@/components/complex-ui/intent-rule-card";
+import { renderElement } from "../../helpers/react";
 
 const motionState = vi.hoisted(() => ({ reducedMotion: false }));
 

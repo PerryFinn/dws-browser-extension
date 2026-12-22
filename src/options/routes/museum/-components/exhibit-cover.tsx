@@ -9,6 +9,47 @@ const COVER_FRAME_CLASS =
 
 export function ExhibitCover({ id }: ExhibitCoverProps) {
   switch (id) {
+    case "intent-rule-card":
+      return (
+        <div className={`${COVER_FRAME_CLASS} bg-[#f4f4f6]`} aria-hidden="true">
+          <div className="w-58 rounded-2xl border border-neutral-200/90 bg-white p-3 shadow-sm motion-safe:transition-transform motion-safe:duration-300 group-hover:-translate-y-0.5">
+            <div className="mb-1.5 flex items-center justify-between text-[9px] font-medium text-neutral-400">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-1.5 rounded-full bg-[#1a9944]" />
+                <span>On, watching 2 sources</span>
+              </span>
+              <span className="font-mono text-[8.5px] tabular-nums text-neutral-400">4:59</span>
+            </div>
+
+            <p className="m-0 text-[9.5px] leading-[14px] text-neutral-700">
+              From <span className="rounded bg-[#e5eeff] px-1 py-0.5 font-medium text-[#253f94]">website form</span> add
+              to <span className="rounded bg-[#e2f2e6] px-1 py-0.5 font-medium text-[#24693c]">Leads</span> if over
+              $10k.
+            </p>
+
+            <div className="mt-2 space-y-1.5 border-t border-neutral-100 pt-2 text-[9px]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-neutral-400">Pulls from</span>
+                <div className="flex items-center gap-1">
+                  <span className="inline-flex items-center gap-1 rounded bg-[#e5eeff] px-1.5 py-0.5 font-medium text-[#253f94]">
+                    <span className="size-1.5 rounded-[2px] bg-[#2257e6]" />
+                    Website
+                  </span>
+                  <span className="rounded bg-[#e5eeff] px-1.5 py-0.5 font-medium text-[#253f94]">sales@</span>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-neutral-400">Only when</span>
+                <span className="rounded bg-[#efeef1] px-1.5 py-0.5 font-medium text-neutral-800">
+                  Deal size &gt; $10k ▾
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+
     case "flight-check-in":
       return (
         <div className={`${COVER_FRAME_CLASS} bg-[#f2f3f5]`} aria-hidden="true">
