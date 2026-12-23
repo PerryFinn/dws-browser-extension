@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from "./routes/__root";
 import { Route as IndexRouteImport } from "./routes/index";
 import { Route as AboutIndexRouteImport } from "./routes/about/index";
 import { Route as BookmarksIndexRouteImport } from "./routes/bookmarks/index";
-import { Route as CompsIndexRouteImport } from "./routes/comps/index";
+import { Route as LabIndexRouteImport } from "./routes/lab/index";
+import { Route as MuseumIndexRouteImport } from "./routes/museum/index";
+import { Route as MuseumIdRouteImport } from "./routes/museum/$id";
 import { Route as PostsIndexRouteImport } from "./routes/posts/index";
 import { Route as PostsPostIdRouteImport } from "./routes/posts/$postId";
 import { Route as SettingsIndexRouteImport } from "./routes/settings/index";
@@ -33,9 +35,19 @@ const BookmarksIndexRoute = BookmarksIndexRouteImport.update({
   path: "/bookmarks/",
   getParentRoute: () => rootRouteImport,
 } as any);
-const CompsIndexRoute = CompsIndexRouteImport.update({
-  id: "/comps/",
-  path: "/comps/",
+const LabIndexRoute = LabIndexRouteImport.update({
+  id: "/lab/",
+  path: "/lab/",
+  getParentRoute: () => rootRouteImport,
+} as any);
+const MuseumIndexRoute = MuseumIndexRouteImport.update({
+  id: "/museum/",
+  path: "/museum/",
+  getParentRoute: () => rootRouteImport,
+} as any);
+const MuseumIdRoute = MuseumIdRouteImport.update({
+  id: "/museum/$id",
+  path: "/museum/$id",
   getParentRoute: () => rootRouteImport,
 } as any);
 const PostsIndexRoute = PostsIndexRouteImport.update({
@@ -61,20 +73,24 @@ const SettingsBaseIndexRoute = SettingsBaseIndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   "/": typeof IndexRoute;
+  "/museum/$id": typeof MuseumIdRoute;
   "/posts/$postId": typeof PostsPostIdRoute;
   "/about/": typeof AboutIndexRoute;
   "/bookmarks/": typeof BookmarksIndexRoute;
-  "/comps/": typeof CompsIndexRoute;
+  "/lab/": typeof LabIndexRoute;
+  "/museum/": typeof MuseumIndexRoute;
   "/posts/": typeof PostsIndexRoute;
   "/settings/": typeof SettingsIndexRoute;
   "/settings/base/": typeof SettingsBaseIndexRoute;
 }
 export interface FileRoutesByTo {
   "/": typeof IndexRoute;
+  "/museum/$id": typeof MuseumIdRoute;
   "/posts/$postId": typeof PostsPostIdRoute;
   "/about": typeof AboutIndexRoute;
   "/bookmarks": typeof BookmarksIndexRoute;
-  "/comps": typeof CompsIndexRoute;
+  "/lab": typeof LabIndexRoute;
+  "/museum": typeof MuseumIndexRoute;
   "/posts": typeof PostsIndexRoute;
   "/settings": typeof SettingsIndexRoute;
   "/settings/base": typeof SettingsBaseIndexRoute;
@@ -82,10 +98,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   "/": typeof IndexRoute;
+  "/museum/$id": typeof MuseumIdRoute;
   "/posts/$postId": typeof PostsPostIdRoute;
   "/about/": typeof AboutIndexRoute;
   "/bookmarks/": typeof BookmarksIndexRoute;
-  "/comps/": typeof CompsIndexRoute;
+  "/lab/": typeof LabIndexRoute;
+  "/museum/": typeof MuseumIndexRoute;
   "/posts/": typeof PostsIndexRoute;
   "/settings/": typeof SettingsIndexRoute;
   "/settings/base/": typeof SettingsBaseIndexRoute;
@@ -94,30 +112,36 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | "/"
+    | "/museum/$id"
     | "/posts/$postId"
     | "/about/"
     | "/bookmarks/"
-    | "/comps/"
+    | "/lab/"
+    | "/museum/"
     | "/posts/"
     | "/settings/"
     | "/settings/base/";
   fileRoutesByTo: FileRoutesByTo;
   to:
     | "/"
+    | "/museum/$id"
     | "/posts/$postId"
     | "/about"
     | "/bookmarks"
-    | "/comps"
+    | "/lab"
+    | "/museum"
     | "/posts"
     | "/settings"
     | "/settings/base";
   id:
     | "__root__"
     | "/"
+    | "/museum/$id"
     | "/posts/$postId"
     | "/about/"
     | "/bookmarks/"
-    | "/comps/"
+    | "/lab/"
+    | "/museum/"
     | "/posts/"
     | "/settings/"
     | "/settings/base/";
@@ -125,10 +149,12 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
+  MuseumIdRoute: typeof MuseumIdRoute;
   PostsPostIdRoute: typeof PostsPostIdRoute;
   AboutIndexRoute: typeof AboutIndexRoute;
   BookmarksIndexRoute: typeof BookmarksIndexRoute;
-  CompsIndexRoute: typeof CompsIndexRoute;
+  LabIndexRoute: typeof LabIndexRoute;
+  MuseumIndexRoute: typeof MuseumIndexRoute;
   PostsIndexRoute: typeof PostsIndexRoute;
   SettingsIndexRoute: typeof SettingsIndexRoute;
   SettingsBaseIndexRoute: typeof SettingsBaseIndexRoute;
@@ -157,11 +183,25 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof BookmarksIndexRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    "/comps/": {
-      id: "/comps/";
-      path: "/comps";
-      fullPath: "/comps/";
-      preLoaderRoute: typeof CompsIndexRouteImport;
+    "/lab/": {
+      id: "/lab/";
+      path: "/lab";
+      fullPath: "/lab/";
+      preLoaderRoute: typeof LabIndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/museum/": {
+      id: "/museum/";
+      path: "/museum";
+      fullPath: "/museum/";
+      preLoaderRoute: typeof MuseumIndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/museum/$id": {
+      id: "/museum/$id";
+      path: "/museum/$id";
+      fullPath: "/museum/$id";
+      preLoaderRoute: typeof MuseumIdRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     "/posts/": {
@@ -197,10 +237,12 @@ declare module "@tanstack/react-router" {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MuseumIdRoute: MuseumIdRoute,
   PostsPostIdRoute: PostsPostIdRoute,
   AboutIndexRoute: AboutIndexRoute,
   BookmarksIndexRoute: BookmarksIndexRoute,
-  CompsIndexRoute: CompsIndexRoute,
+  LabIndexRoute: LabIndexRoute,
+  MuseumIndexRoute: MuseumIndexRoute,
   PostsIndexRoute: PostsIndexRoute,
   SettingsIndexRoute: SettingsIndexRoute,
   SettingsBaseIndexRoute: SettingsBaseIndexRoute,

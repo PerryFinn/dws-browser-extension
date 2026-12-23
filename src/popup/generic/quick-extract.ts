@@ -17,8 +17,7 @@ export const isQuickExtractShortcut = (event: QuickExtractShortcutEvent): boolea
 };
 
 export type QuickExtractSessionResolution =
-  | { success: true; session: GenericCaptureSession }
-  | { success: false; message: string };
+  { success: true; session: GenericCaptureSession } | { success: false; message: string };
 
 export const resolveQuickExtractSession = (
   capturedSession: GenericCaptureSession | undefined,

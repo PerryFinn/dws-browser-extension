@@ -75,12 +75,24 @@ export function OptionPageSidebar({ ...props }: React.ComponentProps<typeof Side
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
-            <SidebarMenuItem key="comps">
-              <SidebarMenuButton asChild isActive={activeRoute?.fullPath.startsWith("/comps")}>
-                <Link to="/comps" className="font-medium">
-                  组件菜市场
-                </Link>
+            <SidebarMenuItem key="components">
+              <SidebarMenuButton asChild>
+                <div className="font-medium cursor-auto">组件</div>
               </SidebarMenuButton>
+              <SidebarMenuSub>
+                <SidebarMenuSubItem>
+                  <SidebarMenuSubButton asChild isActive={activeRoute?.fullPath.startsWith("/museum")}>
+                    <Link to="/museum">组件博物馆</Link>
+                  </SidebarMenuSubButton>
+                </SidebarMenuSubItem>
+                {import.meta.env.DEV ? (
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton asChild isActive={activeRoute?.fullPath.startsWith("/lab")}>
+                      <Link to="/lab">组件开发实验所</Link>
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                ) : null}
+              </SidebarMenuSub>
             </SidebarMenuItem>
             <SidebarMenuItem key="about">
               <SidebarMenuButton asChild isActive={activeRoute?.fullPath.startsWith("/about")}>

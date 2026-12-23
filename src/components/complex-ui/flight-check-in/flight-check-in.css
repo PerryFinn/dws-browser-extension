@@ -1,0 +1,61 @@
+@keyframes fci-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes fci-reading-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+}
+
+.fci-skeleton {
+  background-color: #e9ebee;
+  background-image: linear-gradient(90deg, #e7eaed 0%, #f1f3f6 50%, #e7eaed 100%);
+  background-size: 200% 100%;
+  background-position: 0 0;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fci-skeleton-shimmer 2.2s linear infinite;
+  }
+}
+
+.fci-reading-dot {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fci-reading-dot 1.2s ease-in-out infinite;
+  }
+}
+
+.fci-scan-beam {
+  background: #2b6eff;
+  box-shadow:
+    -6px 0 12px 1.5px rgba(43, 110, 255, 0.28),
+    2px 0 8px 1px rgba(43, 110, 255, 0.16);
+}
+
+.fci-focus-ring:focus-visible {
+  outline: 2px solid #0e1217;
+  outline-offset: 2px;
+}
+
+.fci-focus-ring-light:focus-visible {
+  outline: 2px solid #0e1217;
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .fci-focus-ring:focus-visible,
+  .fci-focus-ring-light:focus-visible {
+    outline: 2px solid CanvasText;
+  }
+}
