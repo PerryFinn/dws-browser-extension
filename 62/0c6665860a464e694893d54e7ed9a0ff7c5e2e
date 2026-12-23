@@ -1,0 +1,21 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.7",
+  "base_commit_sha": "620c6665860a464e694893d54e7ed9a0ff7c5e2e",
+  "prompts": {
+    "14261f48d773d6c6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e9b25-12b1-7c51-86b2-205215225dbe",
+        "model": "gpt-5.5"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 1287,
+      "total_deletions": 0,
+      "accepted_lines": 1287,
+      "overriden_lines": 0
+    }
+  }
+}
