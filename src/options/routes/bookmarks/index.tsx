@@ -92,8 +92,17 @@ function BookmarkSearchPage() {
   );
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") {
+    if (e.key === "Enter" && !e.nativeEvent.isComposing) {
       void handleSearch();
+    }
+  };
+
+  const handleCopyLink = async (url: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      toast.success("链接已复制");
+    } catch {
+      toast.error("复制失败，请重试或右键点击书签标题复制链接");
     }
   };
 
@@ -201,14 +210,7 @@ function BookmarkSearchPage() {
                   <p className="mt-1 truncate text-xs text-zinc-400 dark:text-zinc-500">{r.url}</p>
                   {r.path && <p className="mt-0.5 text-xs text-zinc-400 dark:text-zinc-500">📁 {r.path}</p>}
                 </div>
-                <Button
-                  outline
-                  className="shrink-0 text-xs"
-                  onClick={() => {
-                    void navigator.clipboard.writeText(r.url);
-                    toast.success("链接已复制");
-                  }}
-                >
+                <Button outline className="shrink-0 text-xs" onClick={() => void handleCopyLink(r.url)}>
                   复制
                 </Button>
               </div>
