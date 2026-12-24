@@ -1,0 +1,31 @@
+.changeset/spicy-words-care.md
+  e32fca62a97c63de 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.8",
+  "base_commit_sha": "13ae4bcfe8603e6be9fc2688bf84785c83c185c2",
+  "prompts": {
+    "e32fca62a97c63de": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a769-7870-7ce0-84c8-58861ceb86e7",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 110,
+      "total_deletions": 40,
+      "accepted_lines": 106,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/c75d28ddc29a877200ec5fd3cbe9e68c6d534b5d8ef90c790359ca1c1d7d1022",
+      "token_usage": {
+        "input_tokens": 29925,
+        "output_tokens": 3998,
+        "cache_read_tokens": 1656062,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
