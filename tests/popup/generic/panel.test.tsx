@@ -8,7 +8,7 @@ import {
 } from "@/generic-api-doc/session";
 import type { GenericCaptureSessionCommand } from "@/generic-api-doc/session-command";
 import { Storage } from "@/lib/extension-storage";
-import { GenericPanel } from "@/popup/generic/panel";
+import { GenericPanel, type GenericPanelProps } from "@/popup/generic/panel";
 import {
   GENERIC_CAPTURE_SESSION_STORAGE_KEY,
   GENERIC_MODEL_CONFIG_STORAGE_KEY,
@@ -46,11 +46,12 @@ vi.mock("@/lib/extension-storage-hook", () => ({
 }));
 
 let session = createEmptyGenericCaptureSession("test-session");
-const renderPanel = async () => {
+const renderPanel = async (props: Partial<GenericPanelProps> = {}) => {
   const page = await renderElement(
     createElement(GenericPanel, {
       tab: { id: 1, url: "https://example.com/docs" } as chrome.tabs.Tab,
-      onRefresh: vi.fn()
+      onRefresh: vi.fn(),
+      ...props
     })
   );
   vi.stubGlobal("chrome", { tabs: { sendMessage: mocks.send } });
@@ -86,6 +87,77 @@ beforeEach(() => {
   mocks.send.mockResolvedValue({ success: true });
 });
 
+const createPickedSession = () =>
+  markGenericCaptureSessionPicked(markGenericCaptureSessionPicking(session), {
+    source: { tabId: 1, url: "https://example.com/docs", title: "文档", mode: "generic-selection" },
+    capture: {
+      visibleText: "GET /users",
+      previewText: "GET /users",
+      domSummary: null,
+      pickedAt: 1,
+      charCount: 10,
+      truncated: false,
+      qualityHints: []
+    }
+  });
+
+test.each(["chrome://newtab/", "edge://settings/", "about:blank", "file:///docs.html"])(
+  "受限页面 %s 禁用采集并引导切换到普通网页",
+  async (url) => {
+    const page = await renderPanel({ tab: { id: 1, url } as chrome.tabs.Tab });
+    try {
+      expect(page.container.textContent).toContain("当前页面不支持采集");
+      expect(page.container.textContent).toContain("普通网页");
+      expect(page.container.textContent).not.toContain("先在网页选中接口文档");
+      expect(page.container.textContent).not.toContain("请先点选区域");
+      expect(findReadSelection(page.container).disabled).toBe(true);
+    } finally {
+      await page.cleanup();
+    }
+  }
+);
+
+test("受限页面保留其他标签页的采集预览和清空入口", async () => {
+  session = createPickedSession();
+  const page = await renderPanel({ tab: { id: 2, url: "chrome://newtab/" } as chrome.tabs.Tab });
+  try {
+    expect(page.container.textContent).toContain("GET /users");
+    expect(page.container.textContent).toContain("取消/清空当前采集");
+    expect(page.container.textContent).not.toContain("在当前页重新点选");
+  } finally {
+    await page.cleanup();
+  }
+});
+
+test("刷新按钮有可访问名称，加载和读取失败不误报页面受限，切换普通网页后恢复采集", async () => {
+  const onRefresh = vi.fn();
+  const page = await renderPanel({ tab: null, onRefresh });
+  try {
+    expect(page.container.textContent).not.toContain("当前页面不支持采集");
+    await page.render(createElement(GenericPanel, { tab: null, pageError: "读取标签页失败", onRefresh }));
+    expect(page.container.textContent).toContain("读取标签页失败");
+    expect(page.container.textContent).not.toContain("当前页面不支持采集");
+    await page.render(
+      createElement(GenericPanel, { tab: { id: 2, url: "chrome://newtab/" } as chrome.tabs.Tab, onRefresh })
+    );
+    expect(page.container.textContent).toContain("当前页面不支持采集");
+    const refresh = page.container.querySelector<HTMLButtonElement>('button[aria-label="刷新当前标签页"]');
+    expect(refresh).not.toBeNull();
+    await act(async () => refresh?.click());
+    expect(onRefresh).toHaveBeenCalledOnce();
+    await page.render(
+      createElement(GenericPanel, {
+        tab: { id: 1, url: "https://example.com/docs" } as chrome.tabs.Tab,
+        onRefresh
+      })
+    );
+    expect(page.container.textContent).not.toContain("当前页面不支持采集");
+    expect(findReadSelection(page.container).disabled).toBe(false);
+  } finally {
+    await page.cleanup();
+  }
+});
+
 test("等待采集 session 保存时即禁用重复采集", async () => {
   const saving = deferred<void>();
   mocks.storageSet.mockReturnValue(saving.promise);
@@ -101,18 +173,7 @@ test("等待采集 session 保存时即禁用重复采集", async () => {
 });
 
 test.each(["读取选区", "一键提取", "开始点选"])("%s 初始化期间卸载后恢复原会话，再次进入可继续采集", async (label) => {
-  session = markGenericCaptureSessionPicked(markGenericCaptureSessionPicking(session), {
-    source: { tabId: 1, url: "https://example.com/docs", title: "文档", mode: "generic-selection" },
-    capture: {
-      visibleText: "GET /users",
-      previewText: "GET /users",
-      domSummary: null,
-      pickedAt: 1,
-      charCount: 10,
-      truncated: false,
-      qualityHints: []
-    }
-  });
+  session = createPickedSession();
   const previousSession = session;
   const saving = deferred<void>();
   mocks.storageSet.mockImplementationOnce(async (_key, next) => {
@@ -179,18 +240,7 @@ test.each(["清空", "新采集"])("失效采集的收尾不覆盖后续%s会话
 });
 
 test("清空提取后可以立即重新采集，旧错误不会重新出现", async () => {
-  session = markGenericCaptureSessionPicked(markGenericCaptureSessionPicking(session), {
-    source: { tabId: 1, url: "https://example.com/docs", title: "文档", mode: "generic-selection" },
-    capture: {
-      visibleText: "GET /users",
-      previewText: "GET /users",
-      domSummary: null,
-      pickedAt: 1,
-      charCount: 10,
-      truncated: false,
-      qualityHints: []
-    }
-  });
+  session = createPickedSession();
   const extracting = deferred<unknown>();
   const capturing = deferred<void>();
   mocks.backgroundSend.mockReturnValue(extracting.promise);

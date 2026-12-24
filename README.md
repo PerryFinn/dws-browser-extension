@@ -9,7 +9,7 @@
 ### Popup 弹窗
 
 - **SWQA 接口提取** — 在 SWQA 接口详情页自动提取接口数据，生成结构化 JSON，支持一键复制 JSON 或 Prompt（创建/更新两种模板）
-- **通用 API 文档提取** — 在任意网页通过 DOM 点选或文本选区采集 API 文档，调用大模型进行结构化提取
+- **通用 API 文档提取** — 在普通网页通过 DOM 点选或文本选区采集 API 文档，调用大模型进行结构化提取。新标签页、浏览器设置页和本地文件页不支持采集，弹窗会提示切换到普通网页。
 
 ### 内容脚本
 
@@ -67,7 +67,7 @@ bunx --bun shadcn@latest add dialog
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 当前标签页与 popup 模式   | `popup/index.tsx` 加载标签页后派生 SWQA/Generic；手动模式切换独立保存，SWQA 页面身份变化时重建提取面板                                                                                                    |
 | SWQA 提取                 | `popup/swqa/panel.tsx` 使用请求状态；重试期间保留上次清洗结果，成功后整体替换                                                                                                                             |
-| 书签搜索                  | `options/routes/bookmarks/index.tsx` 使用请求状态；新搜索清空旧结果，成功的空数组才显示空状态，失败显示错误，搜索中可发起新查询                                                                           |
+| 书签搜索                  | `options/routes/bookmarks/index.tsx` 在输入法选词时按回车不会搜索。新搜索清空旧结果，搜索中可发起新查询。成功返回空数组才显示空状态，失败显示错误。链接写入剪贴板后才提示复制成功，失败可重试             |
 | 通用采集与提取            | `generic-api-doc/session.ts` 是持久化状态的唯一规则来源：`idle → picking → picked → extracting → done/error`；`done/error` 可重新提取，`picked/done/error` 可重新采集，reset 生成新的 attempt             |
 | popup 内的采集操作        | `popup/generic/panel.tsx` 的 `idle/capturing/extracting` 只表示当前窗口操作，按钮同时受持久化 session 限制                                                                                                |
 | 页面点选                  | `contents/generic-api-doc-picker.tsx` 由监听器和 cleanup 管理未启用、点选中、提交/取消；popup 关闭后由页面完成采集并写入 session                                                                          |

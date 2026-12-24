@@ -144,7 +144,8 @@ export function GenericPanel({ tab, pageError, isSwqaPage, onRefresh, onUseSwqa 
   );
 
   const isConfigComplete = isGenericModelConfigComplete(modelConfig);
-  const isPageSupported = !!tab?.id && !isUnsupportedTabUrl(tab.url);
+  const isRestrictedPage = !!tab?.url && isUnsupportedTabUrl(tab.url);
+  const isPageSupported = !!tab?.id && !!tab.url && !isRestrictedPage;
   const promptTemplateForCopy = resolveGenericPromptTemplateForCopy(storedPromptTemplate);
   const viewState = deriveGenericPanelState({
     session,
@@ -413,7 +414,7 @@ export function GenericPanel({ tab, pageError, isSwqaPage, onRefresh, onUseSwqa 
               <Sparkles className="h-5 w-5 text-sky-500" />
               通用 API 文档提取
             </h1>
-            <p className="text-xs text-gray-500">支持任意域名下的单接口文档提取，需用户辅助定位。</p>
+            <p className="text-xs text-gray-500">从网页中提取单个接口的文档。</p>
           </div>
           <div className="flex items-center gap-1">
             {isSwqaPage && onUseSwqa ? (
@@ -426,7 +427,13 @@ export function GenericPanel({ tab, pageError, isSwqaPage, onRefresh, onUseSwqa 
               <Settings2 className="h-4 w-4 mr-1" />
               设置
             </Button>
-            <Button variant="ghost" size="sm" onClick={() => void onRefresh()}>
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-label="刷新当前标签页"
+              title="刷新当前标签页"
+              onClick={() => void onRefresh()}
+            >
               <RefreshCcw className="h-4 w-4" />
             </Button>
           </div>
@@ -474,7 +481,11 @@ export function GenericPanel({ tab, pageError, isSwqaPage, onRefresh, onUseSwqa 
 
         {viewState.isTabMismatch ? (
           <div className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800 space-y-2">
-            <div>当前采集内容来自其他标签页，不能直接提取。请清空后重新采集，或直接在当前页重新点选。</div>
+            <div>
+              {isRestrictedPage
+                ? "当前采集内容来自其他标签页，请返回原标签页提取。"
+                : "当前采集内容来自其他标签页，不能直接提取。请清空后重新采集，或直接在当前页重新点选。"}
+            </div>
           </div>
         ) : null}
 
@@ -488,8 +499,12 @@ export function GenericPanel({ tab, pageError, isSwqaPage, onRefresh, onUseSwqa 
               <Zap className="h-5 w-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="font-semibold text-slate-900">选中，一步成稿</div>
-              <div className="text-xs text-slate-600">先在网页选中接口文档，再一键完成读取与提取。</div>
+              <div className="font-semibold text-slate-900">
+                {isRestrictedPage ? "当前页面不支持采集" : "选中，一步成稿"}
+              </div>
+              <div className="text-xs text-slate-600">
+                {isRestrictedPage ? "请切换到普通网页，再打开扩展。" : "先在网页选中接口文档，再一键完成读取与提取。"}
+              </div>
             </div>
             <Button
               ref={quickExtractButtonRef}
@@ -559,7 +574,7 @@ export function GenericPanel({ tab, pageError, isSwqaPage, onRefresh, onUseSwqa 
             ) : null}
           </div>
           <div className="min-h-24 rounded-md border bg-gray-50 p-2 text-xs text-gray-700 whitespace-pre-wrap">
-            {viewState.previewText}
+            {isRestrictedPage && !session.capture ? "暂无采集内容" : viewState.previewText}
           </div>
         </div>
 
