@@ -150,14 +150,17 @@ const GitlabOverlay = () => {
     }
   }, [clampedSelectedIndex, renderList]);
 
-  const handlePanelKeyDown = useCallback(
-    (event: React.KeyboardEvent) => {
-      if (event.nativeEvent.isComposing) return;
-      if (editingProjectId !== null) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        familyButtonRef.current?.collapse();
-      } else if (event.key === "ArrowDown") {
+  const handlePanelKeyDown: KeyboardEventHandler<HTMLDivElement> = (event) => {
+    if (event.key === "Escape" && !event.nativeEvent.isComposing && editingProjectId === null) {
+      event.preventDefault();
+      familyButtonRef.current?.collapse();
+    }
+  };
+
+  const handleSearchKeyDown = useCallback<KeyboardEventHandler<HTMLInputElement>>(
+    (event) => {
+      if (event.nativeEvent.isComposing || editingProjectId !== null) return;
+      if (event.key === "ArrowDown") {
         event.preventDefault();
         setSelectedIndex((i) => Math.min(i + 1, renderList.length - 1));
       } else if (event.key === "ArrowUp") {
@@ -206,22 +209,10 @@ const GitlabOverlay = () => {
     [cancelEditingProject, editingName, gitlabProjectCustomNamesState]
   );
 
-  const handleKeyDown: KeyboardEventHandler<HTMLElement> = useCallback(
-    (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        const ele = event.currentTarget as HTMLElement;
-        const url = ele.dataset.url;
-        if (url) {
-          navigateToProject(url);
-        }
-      }
-    },
-    [navigateToProject]
-  );
-
   const handleEditNameKeyDown = useCallback(
     (project: GitlabFrequentProjectMeta): KeyboardEventHandler<HTMLInputElement> =>
       (event) => {
+        if (event.nativeEvent.isComposing) return;
         if (event.key === "Enter") {
           event.preventDefault();
           void saveEditingProject(project);
@@ -257,6 +248,7 @@ const GitlabOverlay = () => {
             ref={searchInputRef}
             type="search"
             value={searchKeyword}
+            onKeyDown={handleSearchKeyDown}
             onChange={(event) => {
               const value = event.target.value;
               setSearchKeyword(value);
@@ -298,8 +290,6 @@ const GitlabOverlay = () => {
                       onClick={() => {
                         navigateToProject(project.webUrl);
                       }}
-                      data-url={project.webUrl}
-                      onKeyDown={handleKeyDown}
                       aria-label={`Open ${nameView.displayName}`}
                     >
                       <Avatar className="h-7 w-7" style={{ background: getStableWarmColor(project.id) }}>
