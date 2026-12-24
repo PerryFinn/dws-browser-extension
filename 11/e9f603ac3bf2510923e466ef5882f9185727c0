@@ -1,0 +1,47 @@
+src/components/update-notice.tsx
+  ffc8dbaabb8f3e72 2,6,19,30-34,38-40,49,54-57,76-87,90-91,116-123
+tests/options/version-check-settings.test.tsx
+  ffc8dbaabb8f3e72 1-121
+src/options/components/version-check-settings.tsx
+  ffc8dbaabb8f3e72 1-90
+README.md
+  ffc8dbaabb8f3e72 25,77
+tests/components/update-notice.test.tsx
+  ffc8dbaabb8f3e72 1-68
+.changeset/version-check-settings.md
+  ffc8dbaabb8f3e72 1-5
+tests/background/messages/check-version.test.ts
+  ffc8dbaabb8f3e72 1-2,4-5,35-77
+src/options/routes/settings/base/index.tsx
+  ffc8dbaabb8f3e72 18,38,209
+src/background/messages/checkVersion.ts
+  ffc8dbaabb8f3e72 10,32-39,41,48-49,60,116-117,121-123,125-126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.8",
+  "base_commit_sha": "11e9f603ac3bf2510923e466ef5882f9185727c0",
+  "prompts": {
+    "ffc8dbaabb8f3e72": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a786-0ba3-7b52-a096-06ebf66916a2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 414,
+      "total_deletions": 133,
+      "accepted_lines": 396,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/3148320211a45598c6c1222fb6a98bf321af967cff7738fd622ee35a58f38a5a",
+      "token_usage": {
+        "input_tokens": 52013,
+        "output_tokens": 11511,
+        "cache_read_tokens": 2675848,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
