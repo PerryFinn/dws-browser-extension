@@ -165,7 +165,7 @@ const startDomPicker = (handlers: {
 }) => {
   cleanupActivePicker();
 
-  let currentTarget: HTMLElement | null = null;
+  let pointer: { x: number; y: number } | null = null;
 
   const finish = (task: void | Promise<void>) => {
     cleanup();
@@ -173,8 +173,8 @@ const startDomPicker = (handlers: {
   };
 
   const handleMouseMove = (event: MouseEvent) => {
-    currentTarget = resolvePickTarget(event.target);
-    updatePickerOverlay(currentTarget);
+    pointer = { x: event.clientX, y: event.clientY };
+    updatePickerOverlay(resolvePickTarget(event.target));
   };
 
   const handleClick = (event: MouseEvent) => {
@@ -182,12 +182,13 @@ const startDomPicker = (handlers: {
     event.stopPropagation();
     event.stopImmediatePropagation();
 
-    if (!currentTarget) {
+    const target = resolvePickTarget(event.target);
+    if (!target) {
       finish(handlers.onCancel("未找到可提取的文档区域"));
       return;
     }
 
-    finish(handlers.onPicked(currentTarget));
+    finish(handlers.onPicked(target));
   };
 
   const handleKeyDown = (event: KeyboardEvent) => {
@@ -197,7 +198,8 @@ const startDomPicker = (handlers: {
   };
 
   const handleViewportChange = () => {
-    updatePickerOverlay(currentTarget);
+    // 页面滚动或重新布局后，鼠标可能没有移动，但指针下的元素已改变。
+    if (pointer) updatePickerOverlay(resolvePickTarget(document.elementFromPoint(pointer.x, pointer.y)));
   };
 
   const cleanup = () => {
