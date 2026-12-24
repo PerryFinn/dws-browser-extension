@@ -1,0 +1,33 @@
+src/contents/gitlab-overlay.tsx
+  e32fca62a97c63de 153-163,215,251
+tests/contents/gitlab-overlay.test.tsx
+  e32fca62a97c63de 1-112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.8",
+  "base_commit_sha": "0c6cae9307f146b0313dedc522ec3b7b3c71fc42",
+  "prompts": {
+    "e32fca62a97c63de": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a769-7870-7ce0-84c8-58861ceb86e7",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 125,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/3ba3b20d1ba35257439e5ba8fbe26330f2bef2b9e7977034a8eabe6d4ac3349e",
+      "token_usage": {
+        "input_tokens": 113993,
+        "output_tokens": 14613,
+        "cache_read_tokens": 2138762,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
