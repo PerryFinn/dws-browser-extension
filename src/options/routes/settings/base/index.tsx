@@ -70,7 +70,7 @@ function PageFeatureSwitch({
               <CircleHelp size={20} aria-hidden="true" />
             </button>
           </TooltipTrigger>
-          <TooltipContent side="right" className="max-w-72 space-y-1.5 leading-relaxed">
+          <TooltipContent side="top" className="max-w-72 space-y-1.5 leading-relaxed">
             {children}
           </TooltipContent>
         </Tooltip>
