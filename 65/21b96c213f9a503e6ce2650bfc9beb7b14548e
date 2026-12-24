@@ -1,0 +1,43 @@
+tests/popup/generic/panel.test.tsx
+  e32fca62a97c63de 25,34-37,46,292-326
+.changeset/polite-shoes-design.md
+  e32fca62a97c63de 1-5
+src/popup/generic/panel.tsx
+  e32fca62a97c63de 30,584,604
+README.md
+  e32fca62a97c63de 82
+src/popup/swqa/panel.tsx
+  e32fca62a97c63de 20,233,269
+src/popup/copy-result.ts
+  e32fca62a97c63de 1-14
+tests/popup/swqa/panel.test.tsx
+  e32fca62a97c63de 15,74-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.8",
+  "base_commit_sha": "6521b96c213f9a503e6ce2650bfc9beb7b14548e",
+  "prompts": {
+    "e32fca62a97c63de": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a769-7870-7ce0-84c8-58861ceb86e7",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 222,
+      "total_deletions": 0,
+      "accepted_lines": 222,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/af103498095cb784000ad317e9d7893280330a5313ce39c1cce36df3b2a40414",
+      "token_usage": {
+        "input_tokens": 69366,
+        "output_tokens": 4008,
+        "cache_read_tokens": 1667138,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
