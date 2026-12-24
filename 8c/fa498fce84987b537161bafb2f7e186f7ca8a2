@@ -1,0 +1,33 @@
+src/options/routes/bookmarks/index.tsx
+  e32fca62a97c63de 95,100-108,213
+tests/options/bookmark-search-page.test.tsx
+  e32fca62a97c63de 8,13,36-94,129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.8",
+  "base_commit_sha": "8cfa498fce84987b537161bafb2f7e186f7ca8a2",
+  "prompts": {
+    "e32fca62a97c63de": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a769-7870-7ce0-84c8-58861ceb86e7",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 73,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/66bf68af4784130457197d22cbc96139e2f6333efdc168b24dc8228f9715af55",
+      "token_usage": {
+        "input_tokens": 23124,
+        "output_tokens": 3049,
+        "cache_read_tokens": 1440501,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
