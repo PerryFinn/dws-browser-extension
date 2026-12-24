@@ -5,7 +5,6 @@ import { type ReactNode, useState } from "react";
 import { toast } from "react-toastify";
 import { Button } from "@/components/catalyst-ui-kit/button";
 import { Description, Field, Label } from "@/components/catalyst-ui-kit/fieldset";
-import { Input } from "@/components/catalyst-ui-kit/input";
 import { Radio, RadioField, RadioGroup } from "@/components/catalyst-ui-kit/radio";
 import { Select } from "@/components/catalyst-ui-kit/select";
 import { Switch, SwitchField } from "@/components/catalyst-ui-kit/switch";
@@ -16,6 +15,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { useStorage } from "@/lib/extension-storage-hook";
 import { GenericApiDocSettings } from "@/options/components/generic-api-doc-settings";
 import { SettingsSection } from "@/options/components/settings-section";
+import { VersionCheckSettings } from "@/options/components/version-check-settings";
 import { areSwqaPromptTemplatesEqual } from "@/options/model-settings";
 import { useDraftedStorageValue } from "@/options/use-drafted-storage";
 import { useUnsavedChangesGuard } from "@/options/use-unsaved-changes-guard";
@@ -35,9 +35,7 @@ const {
   config: {
     defaultValue: { isOpenWindowConfig: defaultOpenWindowConfig }
   },
-  gitlabProjectsDisplayMode: { defaultValue: defaultGitlabProjectsDisplayMode },
-  versionCheckUrl: { defaultValue: defaultVersionCheckUrl },
-  versionCheckTtlMinutes: { defaultValue: defaultVersionCheckTtlMinutes }
+  gitlabProjectsDisplayMode: { defaultValue: defaultGitlabProjectsDisplayMode }
 } = localStorageInitialValue;
 
 const promptPurposeOptions: SwqaPromptPurpose[] = ["create", "update"];
@@ -91,14 +89,6 @@ function RouteComponent() {
     { key: "gitlabProjectsDisplayMode", instance: storage },
     defaultGitlabProjectsDisplayMode
   );
-  const [versionCheckUrl, , versionCheckUrlSetter] = useStorage<string>(
-    { key: "versionCheckUrl", instance: storage },
-    defaultVersionCheckUrl
-  );
-  const [versionCheckTtlMinutes, , versionCheckTtlMinutesSetter] = useStorage<number>(
-    { key: "versionCheckTtlMinutes", instance: storage },
-    defaultVersionCheckTtlMinutes
-  );
   const {
     draftValue: swqaPromptDraft,
     isDirty: isSwqaPromptDraftDirty,
@@ -120,18 +110,6 @@ function RouteComponent() {
     const nextMode: GitlabProjectsDisplayMode =
       value === "inline" || value === "overlay" || value === "off" ? value : "overlay";
     gitlabProjectsDisplayModeSetter.setStoreValue(nextMode);
-  };
-  const handleVersionCheckUrlChange = (value: string) => {
-    versionCheckUrlSetter.setStoreValue(value);
-  };
-  const handleVersionCheckTtlMinutesChange = (value: string) => {
-    const nextValue = Number(value);
-    // 仅允许正整数分钟，非法输入回退默认值
-    if (Number.isFinite(nextValue) && nextValue > 0) {
-      versionCheckTtlMinutesSetter.setStoreValue(Math.floor(nextValue));
-      return;
-    }
-    versionCheckTtlMinutesSetter.setStoreValue(defaultVersionCheckTtlMinutes);
   };
 
   const storedPromptTemplate = isSwqaPromptHydrated
@@ -228,37 +206,7 @@ function RouteComponent() {
           </PageFeatureSwitch>
         </SettingsSection>
 
-        <SettingsSection
-          title="版本检查"
-          description="配置版本信息接口和缓存时长，减少重复请求并保持更新提示可控。"
-          contentClassName="max-w-xl"
-        >
-          <Field>
-            <Label htmlFor="version-check-url">版本检查 URL</Label>
-            <Description>用于获取最新版本信息的接口地址</Description>
-            <Input
-              id="version-check-url"
-              name="version-check-url"
-              type="url"
-              placeholder={defaultVersionCheckUrl}
-              value={versionCheckUrl ?? ""}
-              onChange={(event) => handleVersionCheckUrlChange(event.target.value)}
-            />
-          </Field>
-          <Field>
-            <Label htmlFor="version-check-ttl">检查缓存时间（分钟）</Label>
-            <Description>在该时间内不重复请求版本信息</Description>
-            <Input
-              id="version-check-ttl"
-              name="version-check-ttl"
-              type="number"
-              min={1}
-              step={1}
-              value={versionCheckTtlMinutes ?? defaultVersionCheckTtlMinutes}
-              onChange={(event) => handleVersionCheckTtlMinutesChange(event.target.value)}
-            />
-          </Field>
-        </SettingsSection>
+        <VersionCheckSettings />
 
         <SettingsSection
           title="SWQA Prompt 模板"

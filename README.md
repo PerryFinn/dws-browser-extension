@@ -22,7 +22,7 @@
 ### Options 设置页
 
 - 基础设置（DWS 信息弹窗、GitLab 展示模式、GitLab 绝对时间、B 站首页插件白名单提示）。悬停或用键盘聚焦开关旁的问号，可查看示例和关闭后的效果。
-- 版本检查设置（更新检查 URL、缓存时间）
+- 版本检查设置。修改地址或缓存分钟数后，按回车或移开焦点即可保存。清空地址会恢复默认地址。缓存时间只接受正整数。
 - SWQA Prompt 模板编辑（创建/更新模板，支持占位符）
 - 通用提取模型配置（API 地址、Model ID、API Key、连接测试）
 
@@ -74,7 +74,7 @@ bunx --bun shadcn@latest add dialog
 | 设置草稿                  | `options/use-drafted-storage.ts` 管理 `hydrating/ready/saving`，脏状态由草稿与已保存值比较得出；外部更新只覆盖未编辑的草稿，保存失败保留输入                                                              |
 | 模型连接测试、样例自检    | 通用提取和书签搜索分别测试当前草稿。通用提取保存配置后将连接状态重置为 `untested`。测试返回时，只有所测配置与最新保存值一致才更新为 `success` 或 `failed`。样例自检使用已保存配置                         |
 | 未保存修改离开确认        | 基本配置的 Prompt 模板、通用模型和智能书签模型的草稿通过 `options/use-unsaved-changes-guard.ts` 将草稿状态交给 TanStack Router 的 blocker 和 beforeunload。确认离开时放行，取消时保留输入                 |
-| 版本检查                  | `components/update-notice.tsx` 管理 UI 请求；`background/messages/checkVersion.ts` 合并进行中的检查，缓存按配置判断有效性，成功与失败使用不同 TTL                                                         |
+| 版本检查                  | `components/update-notice.tsx` 读取已保存的地址与缓存时间后再检查。`background/messages/checkVersion.ts` 合并同配置的请求，只缓存最新配置的结果。成功与失败使用不同 TTL                                   |
 | 扩展 storage              | `lib/extension-storage-hook.ts` 管理加载、已就绪和订阅更新；加载期间已收到的订阅更新优先于初始读取，存储键与默认值维持原有协议                                                                            |
 | GitLab 项目列表与别名编辑 | Inline/Overlay 按展示模式加载列表。Overlay 仅在搜索框处理方向键选中和回车跳转。按钮与链接按焦点响应按键。别名保存失败时保留编辑态                                                                         |
 | DWS 项目信息              | `contents/dws-config-inline.tsx` 加载标签页和项目配置，成功且开关启用时展示                                                                                                                               |
