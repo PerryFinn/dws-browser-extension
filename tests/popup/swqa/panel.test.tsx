@@ -12,7 +12,7 @@ vi.mock("react-toastify", () => ({
   toast: { error: mocks.error, success: mocks.success }
 }));
 vi.mock("@/lib/extension-storage-hook", () => ({
-  useStorage: () => [{ create: "{{json}}", update: "{{json}}" }, vi.fn(), { isLoading: false }]
+  useStorage: () => [{ create: "新增接口 {{json}}", update: "{{json}}" }, vi.fn(), { isLoading: false }]
 }));
 
 const response = { success: true, data: { detail: { name: "用户列表", path: "/users", method: "GET" } } };
@@ -70,4 +70,33 @@ test("面板卸载后不为迟到响应显示成功或错误通知", async () =>
   await act(async () => pending.resolve(response));
   expect(mocks.success).not.toHaveBeenCalled();
   expect(mocks.error).not.toHaveBeenCalled();
+});
+
+test.each(["JSON", "Prompt"])("SWQA 复制 %s 时剪贴板不可用或被拒绝，保留结果并允许重试", async (kind) => {
+  mocks.send.mockResolvedValueOnce(response);
+  const page = await renderPanel();
+  try {
+    await act(async () => button(page.container, "提取并清洗").click());
+    mocks.success.mockClear();
+    const json = page.container.querySelector("pre")?.textContent;
+    expect(json).toContain("/users");
+    const copy = button(page.container, `复制 ${kind}`);
+    vi.stubGlobal("navigator", {});
+    await act(async () => copy.click());
+    expect(mocks.error).toHaveBeenCalledExactlyOnceWith("复制失败，请重试");
+    const writeText = vi
+      .fn()
+      .mockRejectedValueOnce(new DOMException("Denied", "NotAllowedError"))
+      .mockResolvedValueOnce(undefined);
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    await act(async () => copy.click());
+    expect(mocks.error).toHaveBeenCalledTimes(2);
+    expect(mocks.success).not.toHaveBeenCalled();
+    expect(copy.disabled).toBe(false);
+    await act(async () => copy.click());
+    expect(writeText).toHaveBeenNthCalledWith(2, kind === "JSON" ? json : `新增接口 ${json}`);
+    expect(mocks.success).toHaveBeenCalledExactlyOnceWith(kind === "JSON" ? "已复制 JSON" : "已复制新增 Prompt");
+  } finally {
+    await page.cleanup();
+  }
 });

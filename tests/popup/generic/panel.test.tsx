@@ -22,6 +22,7 @@ const mocks = vi.hoisted(() => ({
   storageGet: vi.fn(),
   storageSet: vi.fn(),
   backgroundSend: vi.fn(),
+  success: vi.fn(),
   error: vi.fn()
 }));
 vi.mock("@/lib/extension-messaging", () => ({
@@ -30,7 +31,10 @@ vi.mock("@/lib/extension-messaging", () => ({
 }));
 vi.mock("@/storages", () => ({ storage: { get: mocks.storageGet, set: mocks.storageSet } }));
 vi.mock("@/components/update-notice", () => ({ UpdateNotice: () => null }));
-vi.mock("react-toastify", () => ({ ToastContainer: () => null, toast: { error: mocks.error, success: vi.fn() } }));
+vi.mock("react-toastify", () => ({
+  ToastContainer: () => null,
+  toast: { error: mocks.error, success: mocks.success }
+}));
 vi.mock("@/lib/extension-storage-hook", () => ({
   useStorage: ({ key }: { key: string }) => [
     key === GENERIC_CAPTURE_SESSION_STORAGE_KEY
@@ -39,7 +43,7 @@ vi.mock("@/lib/extension-storage-hook", () => ({
         ? { apiType: "openai-compatible", baseUrl: "https://example.com/v1", modelId: "test", apiKey: "test-key" }
         : key === GENERIC_MODEL_CONNECTION_STATUS_KEY
           ? "untested"
-          : "{{json}}",
+          : "生成接口 {{json}}",
     vi.fn(),
     { isLoading: false }
   ]
@@ -281,6 +285,42 @@ test.each(["读取选区", "一键提取", "开始点选"])("%s 保存 session �
     expect(findReadSelection(page.container).disabled).toBe(false);
     expect(mocks.send).not.toHaveBeenCalled();
     expect(session.status).toBe("idle");
+  } finally {
+    await page.cleanup();
+  }
+});
+
+test.each(["JSON", "Prompt"])("通用提取复制 %s 被拒绝时提示重试，写入完成后才提示成功", async (kind) => {
+  session = {
+    ...createPickedSession(),
+    status: "done",
+    result: {
+      source: { url: "https://example.com/docs", title: "文档", mode: "generic-selection" },
+      endpoint: { name: "用户列表", method: "GET", path: "/users" },
+      request: { pathParams: [], queryParams: [], headers: [], body: null },
+      response: { successBody: null },
+      uncertainties: []
+    }
+  };
+  const json = JSON.stringify(session.result, null, 2);
+  const page = await renderPanel();
+  try {
+    const copy = [...page.container.querySelectorAll("button")].find((item) => item.textContent === `复制 ${kind}`);
+    if (!copy) throw new Error(`未找到复制 ${kind} 按钮`);
+    const retry = deferred<void>();
+    const writeText = vi
+      .fn()
+      .mockRejectedValueOnce(new DOMException("Denied", "NotAllowedError"))
+      .mockReturnValueOnce(retry.promise);
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    await act(async () => copy.click());
+    expect(mocks.error).toHaveBeenCalledExactlyOnceWith("复制失败，请重试");
+    expect(copy.disabled).toBe(false);
+    await act(async () => copy.click());
+    expect(writeText).toHaveBeenNthCalledWith(2, kind === "JSON" ? json : `生成接口 ${json}`);
+    expect(mocks.success).not.toHaveBeenCalled();
+    await act(async () => retry.resolve());
+    expect(mocks.success).toHaveBeenCalledExactlyOnceWith(`已复制 Generic ${kind}`);
   } finally {
     await page.cleanup();
   }

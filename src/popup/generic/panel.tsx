@@ -27,6 +27,7 @@ import { deriveGenericPanelState } from "@/generic-api-doc/session-view";
 import type { GenericModelConfig, GenericPickerMessage, GenericPickerResponse } from "@/generic-api-doc/types";
 import { sendToBackground } from "@/lib/extension-messaging";
 import { useStorage } from "@/lib/extension-storage-hook";
+import { copyResult } from "@/popup/copy-result";
 import { openGenericApiSettingsTab } from "@/popup/generic/open-options";
 import { isQuickExtractShortcut, resolveQuickExtractSession } from "@/popup/generic/quick-extract";
 import { storage } from "@/storages";
@@ -364,24 +365,6 @@ export function GenericPanel({ tab, pageError, isSwqaPage, onRefresh, onUseSwqa 
     }
   };
 
-  const handleCopyJson = async () => {
-    if (!resultJsonText) {
-      return;
-    }
-
-    await navigator.clipboard.writeText(resultJsonText);
-    toast.success("已复制 Generic JSON");
-  };
-
-  const handleCopyPrompt = async () => {
-    if (!promptText) {
-      return;
-    }
-
-    await navigator.clipboard.writeText(promptText);
-    toast.success("已复制 Generic Prompt");
-  };
-
   const handleOpenOptions = () => {
     void openGenericApiSettingsTab({
       runtimeGetURL: (path) => chrome.runtime.getURL(path),
@@ -598,7 +581,7 @@ export function GenericPanel({ tab, pageError, isSwqaPage, onRefresh, onUseSwqa 
               variant="default"
               size="sm"
               disabled={!isPromptTemplateHydrated || !promptText || isExtracting}
-              onClick={() => void handleCopyPrompt()}
+              onClick={() => void copyResult(promptText, "已复制 Generic Prompt")}
             >
               <ClipboardCheck className="h-4 w-4 mr-1" />
               复制 Prompt
@@ -618,7 +601,7 @@ export function GenericPanel({ tab, pageError, isSwqaPage, onRefresh, onUseSwqa 
               variant="default"
               size="sm"
               disabled={!resultJsonText || isExtracting}
-              onClick={() => void handleCopyJson()}
+              onClick={() => void copyResult(resultJsonText, "已复制 Generic JSON")}
             >
               <Clipboard className="h-4 w-4 mr-1" />
               复制 JSON

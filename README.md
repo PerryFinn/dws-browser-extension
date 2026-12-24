@@ -79,7 +79,7 @@ bunx --bun shadcn@latest add dialog
 | GitLab 项目列表与别名编辑 | Inline/Overlay 按展示模式加载列表。Overlay 仅在搜索框处理方向键选中和回车跳转。按钮与链接按焦点响应按键。别名保存失败时保留编辑态                                                                         |
 | DWS 项目信息              | `contents/dws-config-inline.tsx` 加载标签页和项目配置，成功且开关启用时展示                                                                                                                               |
 | 页面增强与注入            | GitLab 时间增强负责转换和恢复时间文字。B 站首页通过添加或移除样式控制顶部横幅。Shadow UI 负责等待锚点、挂载和卸载。监听器、observer、timer 随所属生命周期释放                                             |
-| 复制反馈                  | `components/copy-btn.tsx` 在复制中、成功反馈和可重试之间切换                                                                                                                                              |
+| 复制反馈                  | `components/copy-btn.tsx` 在复制中、成功反馈和可重试之间切换。通用提取和 SWQA 弹窗通过 `popup/copy-result.ts` 复制 JSON 或 Prompt。写入剪贴板后才提示成功，失败时保留内容并提示重试。                     |
 | 共享 UI、路由与动画       | Sidebar、FamilyButton、Expandable 使用开关/受控展开；LinkPreview、Tooltip 使用悬停状态；碰撞、粒子和文字效果由动画周期驱动；组件库的焦点、弹窗、选择与 Router 的 loading/error/retry 状态继续由对应库管理 |
 
 Generic session 的初始化、清空、采集和提取回写统一由 background 调用 `storages/generic-capture-session.ts` 串行处理；popup 和页面脚本通过 `genericCaptureSession` 消息提交动作，不直接写 session。队列只覆盖读取、校验和写入，模型调用在队列外执行。

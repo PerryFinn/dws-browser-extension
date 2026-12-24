@@ -17,6 +17,7 @@ import { UpdateNotice } from "@/components/update-notice";
 import { useAsyncTask } from "@/hooks/use-async-task";
 import { sendToBackground } from "@/lib/extension-messaging";
 import { useStorage } from "@/lib/extension-storage-hook";
+import { copyResult } from "@/popup/copy-result";
 import { openBaseSettingsTab } from "@/popup/open-options";
 import { storage } from "@/storages";
 import { SWQA_PROMPT_TEMPLATES_STORAGE_KEY, swqaPromptTemplatesDefaultValue } from "@/storages/swqa-prompt-template";
@@ -105,24 +106,6 @@ export function SwqaPanel({ tab, parsedUrl, pageError, onRefresh, onUseGeneric }
     } else if (outcome?.status === "error") {
       toast.error(outcome.error);
     }
-  };
-
-  const handleCopyJson = async () => {
-    if (!cleanedJsonText) {
-      return;
-    }
-
-    await navigator.clipboard.writeText(cleanedJsonText);
-    toast.success("已复制 JSON");
-  };
-
-  const handleCopyPrompt = async () => {
-    if (!promptText) {
-      return;
-    }
-
-    await navigator.clipboard.writeText(promptText);
-    toast.success(getSwqaCopyPromptSuccessMessage(promptPurpose));
   };
 
   const handlePromptPurposeChange = (value: string) => {
@@ -247,7 +230,7 @@ export function SwqaPanel({ tab, parsedUrl, pageError, onRefresh, onUseGeneric }
                 variant="default"
                 size="sm"
                 disabled={disablePromptCopy}
-                onClick={() => void handleCopyPrompt()}
+                onClick={() => void copyResult(promptText, getSwqaCopyPromptSuccessMessage(promptPurpose))}
                 className="shrink-0"
               >
                 <ClipboardCheck className="h-4 w-4 mr-1" />
@@ -283,7 +266,7 @@ export function SwqaPanel({ tab, parsedUrl, pageError, onRefresh, onUseGeneric }
               variant="default"
               size="sm"
               disabled={disableJsonCopy}
-              onClick={() => void handleCopyJson()}
+              onClick={() => void copyResult(cleanedJsonText, "已复制 JSON")}
               className="shrink-0"
             >
               <Clipboard className="h-4 w-4 mr-1" />
