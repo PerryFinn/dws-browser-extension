@@ -1,0 +1,74 @@
+.changeset/cozy-facts-shop.md
+  3119dba6d942add0 1-5
+tests/entrypoints/bilibili-home.test.ts
+  3119dba6d942add0 1-64
+src/storages/index.ts
+  3119dba6d942add0 52-54
+src/options/routes/settings/base/index.tsx
+  3119dba6d942add0 4,45-72,74-82,185,218-228
+  a98c28cb8ccd274e 73
+src/entrypoints/bilibili-home.content.ts
+  3119dba6d942add0 1-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.8",
+  "base_commit_sha": "33f2da9dec8ff8d6474484caa296c9f83de8cf85",
+  "prompts": {
+    "266fc4f1beacaa21": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e9bcb-7162-7ad2-94e7-0583a0e073b7",
+        "model": "gpt-5.5"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 1208,
+      "total_deletions": 0,
+      "accepted_lines": 1159,
+      "overriden_lines": 0
+    },
+    "3119dba6d942add0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a132-a96d-7070-9b1f-0e35a9a64ed2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 270,
+      "total_deletions": 105,
+      "accepted_lines": 251,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/bd11c308a9086142bda2627283243046638e51ca0c7747bd8e06e0bda37ee195",
+      "token_usage": {
+        "input_tokens": 111971,
+        "output_tokens": 16984,
+        "cache_read_tokens": 2721224,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    },
+    "a98c28cb8ccd274e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a762-c1b1-7a40-9190-d77f6d050199",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 1,
+      "total_deletions": 1,
+      "accepted_lines": 1,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/ec878cfbd14be82a6a727a22f41f218b90460631620003d83107a0464a4457f7",
+      "token_usage": {
+        "input_tokens": 101981,
+        "output_tokens": 11512,
+        "cache_read_tokens": 2177372,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
