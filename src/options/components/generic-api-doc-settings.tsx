@@ -88,8 +88,17 @@ export function GenericApiDocSettings({ onUnsavedChangesChange }: GenericApiDocS
     onUnsavedChangesChange?.(hasUnsavedChanges);
   }, [hasUnsavedChanges, onUnsavedChangesChange]);
 
-  const updateConnectionStatus = (status: GenericModelConnectionStatus) => {
-    storage.set(GENERIC_MODEL_CONNECTION_STATUS_KEY, status);
+  const updateConnectionStatus = async (status: GenericModelConnectionStatus) => {
+    try {
+      if (status !== "untested") {
+        // 请求期间可能已保存其他配置。弹窗只显示与最新保存值匹配的测试结果。
+        const latestConfig = await storage.get<GenericModelConfig>(GENERIC_MODEL_CONFIG_STORAGE_KEY);
+        if (!latestConfig || !areGenericModelConfigEqual(latestConfig, modelConfigDraft)) return;
+      }
+      await storage.set(GENERIC_MODEL_CONNECTION_STATUS_KEY, status);
+    } catch {
+      toast.warning("无法更新弹窗中的模型连接状态");
+    }
   };
 
   const handleTestConnection = async () => {
@@ -108,15 +117,15 @@ export function GenericApiDocSettings({ onUnsavedChangesChange }: GenericApiDocS
 
       if (!response.success) {
         toast.error(response.message);
-        updateConnectionStatus("failed");
+        await updateConnectionStatus("failed");
         return;
       }
 
       toast.success("Generic 模型连接测试成功");
-      updateConnectionStatus("success");
+      await updateConnectionStatus("success");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : String(error));
-      updateConnectionStatus("failed");
+      await updateConnectionStatus("failed");
     } finally {
       setIsTesting(false);
     }
@@ -168,7 +177,7 @@ export function GenericApiDocSettings({ onUnsavedChangesChange }: GenericApiDocS
   const handleSaveModelConfigDraft = async () => {
     try {
       await saveModelConfigDraft();
-      updateConnectionStatus("untested");
+      await updateConnectionStatus("untested");
       toast.success("Generic 模型配置已保存");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : String(error));

@@ -72,11 +72,11 @@ bunx --bun shadcn@latest add dialog
 | popup 内的采集操作        | `popup/generic/panel.tsx` 的 `idle/capturing/extracting` 只表示当前窗口操作，按钮同时受持久化 session 限制                                                                                                |
 | 页面点选                  | `contents/generic-api-doc-picker.tsx` 由监听器和 cleanup 管理未启用、点选中、提交/取消；popup 关闭后由页面完成采集并写入 session                                                                          |
 | 设置草稿                  | `options/use-drafted-storage.ts` 管理 `hydrating/ready/saving`，脏状态由草稿与已保存值比较得出；外部更新只覆盖未编辑的草稿，保存失败保留输入                                                              |
-| 模型连接测试、样例自检    | 两种设置组件中各自独立的请求；连接测试使用当前草稿，样例自检使用已保存配置；连接结果为 `untested/success/failed`                                                                                          |
-| 未保存修改离开确认        | `options/use-unsaved-changes-guard.ts` 将脏状态交给 TanStack Router 的 blocker 和 beforeunload；确认离开时放行，取消时阻止导航                                                                            |
+| 模型连接测试、样例自检    | 通用提取和书签搜索分别测试当前草稿。通用提取保存配置后将连接状态重置为 `untested`。测试返回时，只有所测配置与最新保存值一致才更新为 `success` 或 `failed`。样例自检使用已保存配置                         |
+| 未保存修改离开确认        | 基本配置的 Prompt 模板、通用模型和智能书签模型的草稿通过 `options/use-unsaved-changes-guard.ts` 将草稿状态交给 TanStack Router 的 blocker 和 beforeunload。确认离开时放行，取消时保留输入                 |
 | 版本检查                  | `components/update-notice.tsx` 管理 UI 请求；`background/messages/checkVersion.ts` 合并进行中的检查，缓存按配置判断有效性，成功与失败使用不同 TTL                                                         |
 | 扩展 storage              | `lib/extension-storage-hook.ts` 管理加载、已就绪和订阅更新；加载期间已收到的订阅更新优先于初始读取，存储键与默认值维持原有协议                                                                            |
-| GitLab 项目列表与别名编辑 | Inline/Overlay 按展示模式加载列表；Overlay 的查询、键盘选中和别名草稿属于独立交互，保存失败保留编辑态                                                                                                     |
+| GitLab 项目列表与别名编辑 | Inline/Overlay 按展示模式加载列表。Overlay 仅在搜索框处理方向键选中和回车跳转。按钮与链接按焦点响应按键。别名保存失败时保留编辑态                                                                         |
 | DWS 项目信息              | `contents/dws-config-inline.tsx` 加载标签页和项目配置，成功且开关启用时展示                                                                                                                               |
 | 页面增强与注入            | GitLab 时间增强负责转换和恢复时间文字。B 站首页通过添加或移除样式控制顶部横幅。Shadow UI 负责等待锚点、挂载和卸载。监听器、observer、timer 随所属生命周期释放                                             |
 | 复制反馈                  | `components/copy-btn.tsx` 在复制中、成功反馈和可重试之间切换                                                                                                                                              |
