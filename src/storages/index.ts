@@ -49,6 +49,9 @@ export const localStorageInitialValue = {
   gitlabAbsoluteTimeEnabled: {
     defaultValue: true
   },
+  hideBilibiliAdblockBanner: {
+    defaultValue: true
+  },
   [GITLAB_PROJECT_CUSTOM_NAMES_STORAGE_KEY]: {
     defaultValue: gitlabProjectCustomNamesDefaultValue
   },

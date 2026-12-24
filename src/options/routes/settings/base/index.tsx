@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import windowConfigPreviewVideo from "assets/previews/dws-window-config.mp4?url";
 import { CircleHelp } from "lucide-react";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { toast } from "react-toastify";
 import { Button } from "@/components/catalyst-ui-kit/button";
 import { Description, Field, Label } from "@/components/catalyst-ui-kit/fieldset";
@@ -36,12 +36,49 @@ const {
     defaultValue: { isOpenWindowConfig: defaultOpenWindowConfig }
   },
   gitlabProjectsDisplayMode: { defaultValue: defaultGitlabProjectsDisplayMode },
-  gitlabAbsoluteTimeEnabled: { defaultValue: defaultGitlabAbsoluteTimeEnabled },
   versionCheckUrl: { defaultValue: defaultVersionCheckUrl },
   versionCheckTtlMinutes: { defaultValue: defaultVersionCheckTtlMinutes }
 } = localStorageInitialValue;
 
 const promptPurposeOptions: SwqaPromptPurpose[] = ["create", "update"];
+
+function PageFeatureSwitch({
+  name,
+  title,
+  children
+}: {
+  name: "gitlabAbsoluteTimeEnabled" | "hideBilibiliAdblockBanner";
+  title: string;
+  children: ReactNode;
+}) {
+  const [enabled, , { setStoreValue }] = useStorage<boolean>(
+    { key: name, instance: storage },
+    localStorageInitialValue[name].defaultValue
+  );
+
+  return (
+    <SwitchField>
+      <div data-slot="label" className="flex items-center gap-2">
+        <Label>{title}</Label>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              aria-label={`${title}说明`}
+              className="cursor-help rounded text-zinc-500 hover:text-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:text-zinc-400 dark:hover:text-zinc-200"
+            >
+              <CircleHelp size={20} aria-hidden="true" />
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="right" className="max-w-72 space-y-1.5 leading-relaxed">
+            {children}
+          </TooltipContent>
+        </Tooltip>
+      </div>
+      <Switch name={name} checked={enabled} onChange={(checked) => void setStoreValue(checked)} />
+    </SwitchField>
+  );
+}
 
 function RouteComponent() {
   const [promptPurpose, setPromptPurpose] = useState<SwqaPromptPurpose>("update");
@@ -53,10 +90,6 @@ function RouteComponent() {
   const [gitlabProjectsDisplayMode, , gitlabProjectsDisplayModeSetter] = useStorage<GitlabProjectsDisplayMode>(
     { key: "gitlabProjectsDisplayMode", instance: storage },
     defaultGitlabProjectsDisplayMode
-  );
-  const [gitlabAbsoluteTimeEnabled, , gitlabAbsoluteTimeSetter] = useStorage<boolean>(
-    { key: "gitlabAbsoluteTimeEnabled", instance: storage },
-    defaultGitlabAbsoluteTimeEnabled
   );
   const [versionCheckUrl, , versionCheckUrlSetter] = useStorage<string>(
     { key: "versionCheckUrl", instance: storage },
@@ -149,7 +182,7 @@ function RouteComponent() {
       <div className="space-y-8">
         <SettingsSection
           title="页面功能"
-          description="控制扩展注入页面后的基础交互入口，以及 Gitlab 项目快捷访问的展示方式。"
+          description="设置 DWS、GitLab 和 B 站的页面显示方式。"
           contentClassName="max-w-xl"
         >
           <SwitchField>
@@ -182,34 +215,17 @@ function RouteComponent() {
               <option value="off">关闭</option>
             </Select>
           </Field>
-          <SwitchField>
-            <div data-slot="label" className="flex items-center gap-2">
-              <Label>GitLab 绝对时间</Label>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    type="button"
-                    aria-label="GitLab 绝对时间说明"
-                    className="cursor-help rounded text-zinc-500 hover:text-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:text-zinc-400 dark:hover:text-zinc-200"
-                  >
-                    <CircleHelp size={20} aria-hidden="true" />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent side="right" className="max-w-xs space-y-1.5 leading-relaxed">
-                  <p>
-                    开启后，把 GitLab 中的“2 周前”显示为具体时间，例如
-                    <span className="whitespace-nowrap">“2026-10-13 18:18:53”</span>。
-                  </p>
-                  <p>使用你电脑的时区，精确到秒。关闭后恢复原来的显示，无需刷新页面。</p>
-                </TooltipContent>
-              </Tooltip>
-            </div>
-            <Switch
-              name="gitlabAbsoluteTimeEnabled"
-              checked={gitlabAbsoluteTimeEnabled}
-              onChange={(checked) => void gitlabAbsoluteTimeSetter.setStoreValue(checked)}
-            />
-          </SwitchField>
+          <PageFeatureSwitch name="gitlabAbsoluteTimeEnabled" title="GitLab 绝对时间">
+            <p>
+              开启后，把 GitLab 中的“2 周前”显示为具体时间，例如
+              <span className="whitespace-nowrap">“2026-10-13 18:18:53”</span>。
+            </p>
+            <p>使用你电脑的时区，精确到秒。关闭后恢复原来的显示，无需刷新页面。</p>
+          </PageFeatureSwitch>
+          <PageFeatureSwitch name="hideBilibiliAdblockBanner" title="隐藏 B 站首页的插件白名单提示">
+            <p>默认隐藏“建议您将当前页面加入插件白名单”的横幅。白名单保持不变。</p>
+            <p>关闭后立即恢复显示，无需刷新。</p>
+          </PageFeatureSwitch>
         </SettingsSection>
 
         <SettingsSection
