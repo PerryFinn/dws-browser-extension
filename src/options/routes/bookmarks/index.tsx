@@ -227,7 +227,7 @@ function BookmarkSearchPage() {
       )}
 
       <div className="border-t border-zinc-200 pt-6 dark:border-white/10">
-        <BookmarkSearchSettings defaultExpanded={!isConfigComplete} />
+        <BookmarkSearchSettings />
       </div>
     </div>
   );

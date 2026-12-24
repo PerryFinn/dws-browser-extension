@@ -13,18 +13,16 @@ import { sendToBackground } from "@/lib/extension-messaging";
 import { SettingsSection } from "@/options/components/settings-section";
 import { areGenericModelConfigEqual } from "@/options/model-settings";
 import { useDraftedStorageValue } from "@/options/use-drafted-storage";
+import { useUnsavedChangesGuard } from "@/options/use-unsaved-changes-guard";
 import { BOOKMARK_SEARCH_MODEL_CONFIG_KEY, bookmarkSearchModelConfigDefault } from "@/services/bookmark-search/storage";
 import { storage } from "@/storages";
 import { genericProviderLabelMap, isGenericModelConfigComplete } from "@/storages/generic-api-doc";
 
-interface BookmarkSearchSettingsProps {
-  defaultExpanded?: boolean;
-}
-
-export function BookmarkSearchSettings({ defaultExpanded = false }: BookmarkSearchSettingsProps) {
+export function BookmarkSearchSettings() {
   const [isTesting, setIsTesting] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(defaultExpanded);
+  const [manuallyExpanded, setManuallyExpanded] = useState(false);
   const {
+    savedValue: savedModelConfig,
     draftValue: modelConfigDraft,
     setDraftValue: setModelConfigDraft,
     isHydrated,
@@ -39,6 +37,10 @@ export function BookmarkSearchSettings({ defaultExpanded = false }: BookmarkSear
     isEqual: areGenericModelConfigEqual
   });
 
+  useUnsavedChangesGuard({ isDirty });
+
+  const needsSetup = isHydrated && !isGenericModelConfigComplete(savedModelConfig);
+  const isExpanded = needsSetup || manuallyExpanded || isDirty;
   const canTestConnection = isGenericModelConfigComplete(modelConfigDraft) && !isTesting;
 
   const handleTestConnection = async () => {
@@ -80,12 +82,10 @@ export function BookmarkSearchSettings({ defaultExpanded = false }: BookmarkSear
       <div className="flex items-center justify-between rounded-lg border border-zinc-200 p-4 dark:border-white/10">
         <div>
           <p className="text-sm font-medium text-zinc-900 dark:text-white">模型配置</p>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            {isGenericModelConfigComplete(modelConfigDraft) ? "已配置" : "未配置，点击展开进行设置"}
-          </p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">{isHydrated ? "已配置" : "正在加载配置…"}</p>
         </div>
-        <Button outline onClick={() => setIsExpanded(true)}>
-          {isGenericModelConfigComplete(modelConfigDraft) ? "修改配置" : "开始配置"}
+        <Button outline disabled={!isHydrated} onClick={() => setManuallyExpanded(true)}>
+          修改配置
         </Button>
       </div>
     );
@@ -96,7 +96,7 @@ export function BookmarkSearchSettings({ defaultExpanded = false }: BookmarkSear
       title="模型配置"
       description="配置书签语义搜索使用的大模型服务。需要一个兼容 OpenAI Chat Completions API 的模型服务。"
     >
-      {!isGenericModelConfigComplete(modelConfigDraft) && isHydrated && (
+      {needsSetup && (
         <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 dark:border-blue-800 dark:bg-blue-950">
           <p className="text-sm font-medium text-blue-900 dark:text-blue-100">首次使用指引</p>
           <p className="mt-1 text-sm text-blue-700 dark:text-blue-300">
