@@ -1,0 +1,31 @@
+.changeset/shy-queens-tickle.md
+  e32fca62a97c63de 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.8",
+  "base_commit_sha": "eed1da5170da70d9425a63099481352b3d1ff078",
+  "prompts": {
+    "e32fca62a97c63de": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a769-7870-7ce0-84c8-58861ceb86e7",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 79,
+      "total_deletions": 16,
+      "accepted_lines": 78,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/25e80a73716a2502bc60c2d2a1a441ff2e61c778b0f23db5ea6603769e22966c",
+      "token_usage": {
+        "input_tokens": 23124,
+        "output_tokens": 3049,
+        "cache_read_tokens": 1440501,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
