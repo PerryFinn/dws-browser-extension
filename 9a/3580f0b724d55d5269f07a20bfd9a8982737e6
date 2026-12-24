@@ -1,0 +1,37 @@
+.changeset/spicy-words-care.md
+  e32fca62a97c63de 1-5
+src/popup/generic/panel.tsx
+  e32fca62a97c63de 147-148,417,430-436,484-488,502-507,577
+tests/popup/generic/panel.test.tsx
+  e32fca62a97c63de 11,49,53-54,90-160,176,243
+README.md
+  e32fca62a97c63de 12,70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.8",
+  "base_commit_sha": "9a3580f0b724d55d5269f07a20bfd9a8982737e6",
+  "prompts": {
+    "e32fca62a97c63de": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a769-7870-7ce0-84c8-58861ceb86e7",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 110,
+      "total_deletions": 40,
+      "accepted_lines": 109,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/c4a0f85f88e368306a0f2f2ca27f8a690b827104b209fd0a414b3ca8f02225d7",
+      "token_usage": {
+        "input_tokens": 29925,
+        "output_tokens": 3998,
+        "cache_read_tokens": 1656062,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
