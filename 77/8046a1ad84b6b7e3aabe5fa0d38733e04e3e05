@@ -1,0 +1,31 @@
+.changeset/salty-ways-push.md
+  ffc8dbaabb8f3e72 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.8",
+  "base_commit_sha": "778046a1ad84b6b7e3aabe5fa0d38733e04e3e05",
+  "prompts": {
+    "ffc8dbaabb8f3e72": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a786-0ba3-7b52-a096-06ebf66916a2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "陈鹏飞 <chenpengfei@cvte.com>",
+      "messages": [],
+      "total_additions": 29,
+      "total_deletions": 27,
+      "accepted_lines": 28,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/af6da0a815af71bbd0210380c5beee75887d3c4b7689845feb44299f40fcacd6",
+      "token_usage": {
+        "input_tokens": 33643,
+        "output_tokens": 4337,
+        "cache_read_tokens": 1687910,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
